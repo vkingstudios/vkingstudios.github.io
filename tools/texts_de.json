@@ -61,7 +61,7 @@
  "q3": "Wer hat es gemacht?",
  "q3a": "Viktor, der 10 Jahre alt ist und in Junglinster Fußball spielt, hatte die Idee und gestaltet das Spiel. Sein Papa baut es mit ihm. VKing Studios ist Viktors Studio, und Demigods 2027 ist das erste Spiel.",
  "q4": "Wie kommt mein Verein ins Spiel?",
- "q4a": "Wähle oben deinen Verein aus der Liste und schick uns eine Nachricht. Wir richten das Spiel mit dem Wappen, den Farben und den Mannschaften deines Vereins ein, und mit den Vornamen der Spieler.",
+ "q4a": "Ladet den Vereinsbogen von unserer Seite „Bringt euren Verein ins Spiel“ herunter, tragt Mannschaften, Vornamen und Sponsoren ein und schickt ihn zurück. Wir richten das Spiel mit dem Wappen, den Farben und den Mannschaften eures Vereins ein.",
  "q5": "Was brauchen wir zum Spielen?",
  "q5a": "Einen Bildschirm, einen kleinen Computer und zwei Controller. Heute läuft das Spiel unter Windows. Eine Version für TV-Sticks ist geplant.",
  "q6": "Ist es sicher für Kinder?",
@@ -97,5 +97,6 @@
  "alt_t3": "Viktor im Sakko über dem Fußballdress, die Arme verschränkt, lächelnd",
  "_title": "VKing Studios | Demigods 2027, das Fußballspiel, in dem du als du selbst spielst",
  "_desc": "VKing Studios ist ein Spielestudio aus Luxemburg, gegründet von Viktor, 10 Jahre alt. Das erste Spiel ist Demigods 2027: Arcade-Fußball für den Fernseher im Vereinsheim, in dem du als du selbst spielst, in deinem eigenen Verein, mit deinen Freunden.",
- "_og": "Spiel als du selbst, in deinem Verein, mit deinen Freunden. Viktors erstes Spiel."
+ "_og": "Spiel als du selbst, in deinem Verein, mit deinen Freunden. Viktors erstes Spiel.",
+ "get_ask": "Eine Frage stellen"
 }

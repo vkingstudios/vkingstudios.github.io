@@ -79,7 +79,8 @@ def build(lang, T):
     # one folder down: everything it loads is addressed from the top of the site
     for a, b in [('href="style.css"', 'href="/style.css"'), ('src="site.js"', 'src="/site.js"'), ('src="clubs.js"', 'src="/clubs.js"'),
                  ('src="assets/', 'src="/assets/'), ('href="assets/', 'href="/assets/'), ('href="privacy.html"', 'href="/privacy.html"'),
-                 ('href="news/wanter-cup-launch.html"', 'href="/%s/news/wanter-cup-launch.html"' % lang)]:
+                 ('href="news/wanter-cup-launch.html"', 'href="/%s/news/wanter-cup-launch.html"' % lang),
+                 ('href="clubs.html"', 'href="/%s/clubs.html"' % lang)]:
         html = html.replace(a, b)
 
     (root / lang).mkdir(exist_ok=True)

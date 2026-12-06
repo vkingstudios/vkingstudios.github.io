@@ -61,7 +61,7 @@
  "q3": "Qui l'a créé ?",
  "q3a": "Viktor, qui a 10 ans et joue au football à Junglinster, a eu l'idée du jeu et le conçoit. Son papa le réalise avec lui. VKing Studios est le studio de Viktor, et Demigods 2027 est son premier jeu.",
  "q4": "Comment mon club entre-t-il dans le jeu ?",
- "q4a": "Choisis ton club dans la liste ci-dessus et envoie-nous un message. Nous préparons le jeu avec l'écusson, les couleurs et les équipes de ton club, et les prénoms des joueurs.",
+ "q4a": "Téléchargez la fiche du club sur notre page « Faites entrer votre club dans le jeu », indiquez vos équipes, les prénoms et vos sponsors, puis renvoyez-la. Nous préparons le jeu avec l'écusson, les couleurs et les équipes de votre club.",
  "q5": "De quoi a-t-on besoin pour jouer ?",
  "q5a": "D'un écran, d'un petit ordinateur et de deux manettes. Aujourd'hui, le jeu fonctionne sous Windows. Une version pour clés TV est prévue.",
  "q6": "Est-ce sûr pour les enfants ?",
@@ -97,5 +97,6 @@
  "alt_t3": "Viktor en blazer par-dessus sa tenue de football, bras croisés, souriant",
  "_title": "VKing Studios | Demigods 2027, le jeu de football où tu joues en tant que toi-même",
  "_desc": "VKing Studios est un studio de jeux vidéo du Luxembourg, fondé par Viktor, 10 ans. Son premier jeu est Demigods 2027 : du football d'arcade pour la télé du club-house, où tu joues en tant que toi-même, dans ton propre club, avec tes amis.",
- "_og": "Joue en tant que toi-même, dans ton club, avec tes amis. Le premier jeu de Viktor."
+ "_og": "Joue en tant que toi-même, dans ton club, avec tes amis. Le premier jeu de Viktor.",
+ "get_ask": "Poser une question"
 }
