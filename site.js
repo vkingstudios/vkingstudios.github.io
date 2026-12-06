@@ -11,7 +11,7 @@
     nav_contact: "Kontakt",
     hero_eyebrow: "De Viktor · Fussballspiller. Gamer. Grënner.",
     hero_h: "Spill als du selwer, <span>an dengem eegene Veräin</span>",
-    hero_lead: "Demigods 2027 ass d'Fussballspill, dat e Jong vun 10 Joer gemaach huet. Däin Numm, däi Badge, deng richteg Matspiller. An dann kënnt e Minotaurus.",
+    hero_lead: "Spill Demigods 2027 an denger Buvette, als du selwer an als deng Equipe, a fuerder aner Lëtzebuerger Equippen eraus.",
     hero_cta1: "Fann däi Veräin",
     hero_cta2: "Léier de Viktor kennen",
     kick_where: "Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027 · 13:30",
