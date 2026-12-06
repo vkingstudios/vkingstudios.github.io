@@ -208,7 +208,6 @@
       nameEl.textContent = c.n;
       buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
       badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop");
-      if (remember) { try { localStorage.setItem("vking-club", c.s); } catch (e) { /* fine */ } }
     }
     clubs.forEach(function (c, i) {
       var b = document.createElement("button");
@@ -226,12 +225,8 @@
       });
       none.hidden = shown > 0;
     });
-    var start = 0;
-    try {
-      var saved = localStorage.getItem("vking-club");
-      clubs.forEach(function (c, i) { if (c.s === saved) start = i; });
-    } catch (e) { /* fine */ }
-    pick(start, false);
+    try { localStorage.removeItem("vking-club"); } catch (e) { /* fine */ }
+    pick(0, false);   // always opens on our own club, Junglinster (first in the list)
   })();
 
   // Contact form: send in the background so the visitor stays on the page.
