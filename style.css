@@ -69,6 +69,7 @@ p { margin: 0 0 16px; }
 .lead { font-size: 20px; color: var(--ink); max-width: 34em; }
 section { padding: 84px 0; }
 section + section { border-top: 1px solid var(--line); }
+section { scroll-margin-top: 84px; }   /* the sticky header must not cover a section it jumps to */
 
 /* Hero */
 .hero { padding: 72px 0 84px; }
