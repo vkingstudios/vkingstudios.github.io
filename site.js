@@ -14,7 +14,12 @@
     hero_lead: "Demigods 2027 ass d'Fussballspill, dat e Jong vun 10 Joer gemaach huet. Däin Numm, däi Badge, deng richteg Matspiller. An dann kënnt e Minotaurus.",
     hero_cta1: "Fann däi Veräin",
     hero_cta2: "Léier de Viktor kennen",
-    kick_where: "Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027",
+    kick_where: "Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027 · 13:30",
+    kick_title: "Ustouss an",
+    cd_d: "Deeg",
+    cd_h: "Stonnen",
+    cd_m: "Min",
+    cd_s: "Sek",
     tk1: "Spill als du selwer",
     tk2: "An dengem Veräin",
     tk3: "Mat denge Frënn",
@@ -155,24 +160,25 @@
     try { localStorage.setItem("vking-lang", lang); } catch (e) { /* private window: fine */ }
   }
 
-  // Days to the launch at the Wanter Cup (Saturday 9 January 2027, Luxembourg time).
+  // Live countdown to kick-off at the Wanter Cup: Saturday 9 January 2027, 13:30 in Luxembourg (12:30 UTC).
+  var KICKOFF = Date.UTC(2027, 0, 9, 12, 30, 0);
+  function two(n) { return (n < 10 ? "0" : "") + n; }
   function countdown() {
-    var num = document.getElementById("countdown"), label = document.getElementById("kick-label");
-    if (!num || !label) return;
-    var now = new Date();
-    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((Date.UTC(2027, 0, 9) - today) / 86400000);
-    if (days < 0) { num.hidden = true; label.hidden = true; return; }
-    if (days === 0) {
-      num.hidden = true;
-      label.textContent = lang === "lb" ? "Haut ass Ustouss!" : "Kick-off is today!";
-    } else {
-      num.textContent = days; num.hidden = false;
-      if (lang === "lb") label.textContent = days === 1 ? "Dag bis zum Ustouss" : "Deeg bis zum Ustouss";
-      else label.textContent = days === 1 ? "day to kick-off" : "days to kick-off";
+    var clock = document.getElementById("clock"), label = document.getElementById("kick-label");
+    if (!clock || !label) return;
+    var left = Math.floor((KICKOFF - Date.now()) / 1000);
+    if (left <= 0) {
+      clock.hidden = true;
+      label.textContent = lang === "lb" ? "D'Spill ass do!" : "The game is out!";
+      return;
     }
-    label.hidden = false;
+    document.getElementById("cd-d").textContent = Math.floor(left / 86400);
+    document.getElementById("cd-h").textContent = two(Math.floor(left % 86400 / 3600));
+    document.getElementById("cd-m").textContent = two(Math.floor(left % 3600 / 60));
+    document.getElementById("cd-s").textContent = two(left % 60);
+    clock.hidden = false;
   }
+  setInterval(countdown, 1000);
 
   remember();
   var start = null;
