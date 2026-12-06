@@ -164,7 +164,10 @@ footer a { color: var(--mute); }
   .hero .wrap, .about .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
   .points { grid-template-columns: 1fr; }
   .myths { grid-template-columns: repeat(2, 1fr); }
-  .top nav { order: 3; width: 100%; margin: 0 0 12px; gap: 18px; }
+  .top { position: static; }   /* on a phone the menu takes two lines: it scrolls away with the page instead of covering it */
+  section { scroll-margin-top: 12px; }
+  .top nav { order: 3; width: 100%; margin: 0 0 12px; gap: 6px 18px; }
+  .top nav a { font-size: 19px; }
   .lang { margin-left: auto; }
   .screen { transform: none; max-width: 420px; }
 }
