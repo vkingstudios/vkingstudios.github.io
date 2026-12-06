@@ -48,7 +48,7 @@
     about_eyebrow: "Dem Viktor seng Geschicht",
     about_h: "Zwee Dreem: <span>Profifussballer a Spillmécher</span>",
     about_lead: "De Viktor huet 10 Joer. Hie wëll Profifussballer ginn, an hie wëll als Entrepreneur seng eege Spiller bauen. VKing Studios ass do, wou den zweeten Dram ufänkt, an Demigods 2027 ass dat éischt Spill, dat hien erausbréngt.",
-    about_p: "Business ass näischt Neies fir hien. Zënter e puer Joer presentéiert hie mat sengem Papp, dem Darren, dee selwer Entrepreneur ass. De Viktor huet gehollef, de Start-up vu sengem Papp, Regsearch AI, bei Helaba, Baker McKenzie an DekaBank ze pitchen. Hien huet reglementaresch KI-Agenten erkläert, an dat op Däitsch.",
+    about_p: "Business ass näischt Neies fir hien. Zënter e puer Joer presentéiert hie mat sengem Papp, dem Darren, dee selwer Entrepreneur ass. De Viktor huet gehollef, de Start-up vu sengem Papp, Regsearch AI, bei Helaba, Baker McKenzie an DekaBank ze pitchen. Hien huet reglementaresch KI-Agenten erkläert, an dat op Däitsch. Hien huet och kuerz YouTube-Videoe gemaach, déi Reglementatioune wéi DORA a Responsible AI erklären.",
     pr1_b: "D'Kanner kommen fir d'éischt.",
     pr1: "De Viktor ass dat eenzegt Kand, dat op dësem Site genannt gëtt, an dat ass d'Entscheedung vu senger Famill. Keng Fotoe vun anere Kanner, a keng Gebuertsdeeg oder Kontaktdate vu Kanner, sinn hei oder am Spill.",
     pr2_b: "Keng Reklamm, keen Tracking.",
