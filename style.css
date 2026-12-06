@@ -76,6 +76,8 @@ section { scroll-margin-top: 84px; }   /* the sticky header must not cover a sec
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
 .hero h1 { font-size: clamp(72px, 13vw, 150px); line-height: 0.86; margin-bottom: 22px; }
 .hero .year { display: block; color: var(--gold); }
+.hero h1.who { font-size: clamp(48px, 7vw, 86px); line-height: 0.92; }
+.hero h1.who span { display: block; color: var(--gold); }
 .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
 .btn {
   display: inline-block; font-family: var(--display); font-size: 22px; letter-spacing: 0.08em;
