@@ -290,3 +290,16 @@ html, body { overflow-x: clip; }   /* the tilted banner must not make the page s
   .clock span { min-width: 0; flex: 1; }
   .clock b { font-size: 44px; }
 }
+
+/* Viktor's three cards: photo on top, title and one line underneath */
+.trio figure { background: var(--navy-2); display: flex; flex-direction: column; }
+.trio figcaption { position: static; background: none; padding: 16px 18px 20px; font-family: var(--text); font-size: 17px; letter-spacing: 0; color: var(--ink); }
+.trio figcaption h3 { font-size: 34px; color: var(--gold); margin-bottom: 6px; }
+.trio figcaption p { margin: 0; line-height: 1.45; }
+@media (max-width: 820px) {
+  .trio { grid-template-columns: 1fr; gap: 14px; }
+  .trio figure { flex-direction: row; align-items: stretch; }
+  .trio img { width: 38%; aspect-ratio: 4 / 5; flex: none; }
+  .trio figcaption { padding: 14px; font-size: 16px; align-self: center; }
+  .trio figcaption h3 { font-size: 28px; }
+}
