@@ -18,6 +18,7 @@
     alt_t1: "De Viktor a senger Veräinsjackett, d'Äerm wäit op virum Wandbild vum Veräin",
     alt_t2: "De Viktor hält e Controller an d'Luucht",
     alt_t3: "De Viktor am Blazer iwwer dem Fussballdress, d'Äerm verschränkt, hie laacht",
+    alt_club: "De Viktor op engem Hocker op der Tribün vum Veräin, de Controller an den Hänn, hie laacht a kuckt op den Terrain",
     t1: "Fussballspiller",
     t2: "Gamer",
     t3: "Grënner",

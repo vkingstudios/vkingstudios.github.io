@@ -113,6 +113,8 @@ section { scroll-margin-top: 84px; }   /* the sticky header must not cover a sec
 .point p { margin: 0; color: var(--mute); font-size: 16px; }
 
 p.cta { margin-top: 24px; }
+.split { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+.split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 .launch { margin: 32px 0 0; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 10px; max-width: 46em; }
 .launch b { color: var(--gold); font-weight: 600; }
 
@@ -179,7 +181,8 @@ footer a { color: var(--mute); }
   .hero-bg { position: static; height: auto; aspect-ratio: 4 / 5; max-height: 56vh; object-position: 72% 82%; margin-bottom: 32px; }
   .hero::after { display: none; }
   .hero-text { max-width: none; }
-  .about .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .about .wrap, .contact .wrap, .split { grid-template-columns: 1fr; gap: 32px; }
+  .split img { max-width: 420px; }
   .about .wrap.trio { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 40px; }
   .trio figcaption { font-size: 20px; padding: 28px 8px 8px; }
   .points { grid-template-columns: 1fr; }
