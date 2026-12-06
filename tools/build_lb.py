@@ -80,7 +80,8 @@ def build(lang, T):
     for a, b in [('href="style.css"', 'href="/style.css"'), ('src="site.js"', 'src="/site.js"'), ('src="clubs.js"', 'src="/clubs.js"'),
                  ('src="assets/', 'src="/assets/'), ('href="assets/', 'href="/assets/'), ('href="privacy.html"', 'href="/privacy.html"'),
                  ('href="news/wanter-cup-launch.html"', 'href="/%s/news/wanter-cup-launch.html"' % lang),
-                 ('href="clubs.html"', 'href="/%s/clubs.html"' % lang)]:
+                 ('href="clubs.html"', 'href="/%s/clubs.html"' % lang),
+                 ('demigods-club-sheet-en.xlsx', 'demigods-club-sheet-%s.xlsx' % lang)]:
         html = html.replace(a, b)
 
     (root / lang).mkdir(exist_ok=True)

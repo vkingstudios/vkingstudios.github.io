@@ -303,6 +303,14 @@ footer a { color: var(--mute); }
 .article .facts b { color: var(--gold); font-weight: 600; display: inline-block; min-width: 5.5em; }
 .article img { border-radius: 10px; border: 1px solid var(--line); margin: 24px 0; }
 
+/* The three steps beside the contact form */
+.clubsteps { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--gold); border-radius: 12px; background: var(--navy-2); }
+.clubsteps h3 { font-size: 26px; color: var(--gold); margin-bottom: 10px; }
+.clubsteps ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 10px; }
+.clubsteps li::marker { color: var(--gold); font-family: var(--display); font-size: 20px; }
+.clubsteps .small { margin: 0; }
+.btn.sm { font-size: 18px; padding: 8px 14px 6px; }
+
 html, body { overflow-x: clip; }   /* the tilted banner must not make the page scroll sideways */
 
 /* Live countdown clock */
