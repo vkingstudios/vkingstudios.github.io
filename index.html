@@ -100,6 +100,20 @@
     <p class="eyebrow">Demigods 2027</p>
     <h2 data-i18n-html="game_h">Play as <span>yourself</span></h2>
     <p class="lead" data-i18n="game_lead">Your name. Your club. Your real teammates.</p>
+    <div class="picker" id="picker">
+      <div class="picked" aria-live="polite">
+        <div class="picked-badge" id="picked-badge"></div>
+        <p class="picked-as" data-i18n="pick_as">You play as</p>
+        <p class="picked-name" id="picked-name"></p>
+      </div>
+      <div class="pick-side">
+        <h3 data-i18n="pick_h">Pick your club</h3>
+        <label class="pick-search"><span class="sr" data-i18n="pick_find">Find your club</span>
+          <input type="search" id="club-search" placeholder="Find your club" autocomplete="off" data-i18n-ph="pick_find"></label>
+        <div class="club-grid" id="club-grid" role="group" aria-label="Clubs"></div>
+        <p class="small" id="club-none" hidden data-i18n="pick_none">No club with that name yet. Tell us and we will add it.</p>
+      </div>
+    </div>
     <div class="points">
       <div class="point">
         <h3 data-i18n="p1_h">As yourself</h3>
@@ -107,7 +121,7 @@
       </div>
       <div class="point">
         <h3 data-i18n="p2_h">At your club</h3>
-        <p data-i18n="p2">Your badge, your colours, your ground. 80 Luxembourg clubs to play against.</p>
+        <p data-i18n="p2">Your badge, your colours, your ground. 80 Luxembourg clubs are in the game.</p>
       </div>
       <div class="point">
         <h3 data-i18n="p3_h">With your teammates</h3>
@@ -229,6 +243,7 @@
   </div>
 </footer>
 
+<script src="clubs.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

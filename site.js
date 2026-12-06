@@ -42,9 +42,13 @@
     p1_h: "Als du selwer",
     p1: "Eng Pixel-Versioun vun dir, mat dengem Virnumm an denger eegener Sammelkaart.",
     p2_h: "An dengem Veräin",
-    p2: "Däi Badge, deng Faarwen, däin Terrain. 80 Lëtzebuerger Veräiner als Géigner.",
+    p2: "Däi Badge, deng Faarwen, däin Terrain. 80 Lëtzebuerger Veräiner sinn am Spill.",
     p3_h: "Mat denge Matspiller",
     p3: "Pass op deng richteg Frënn. Zwee Spiller, ee Schierm.",
+    pick_as: "Du spills als",
+    pick_h: "Wiel däi Veräin",
+    pick_find: "Sich däi Veräin",
+    pick_none: "Nach kee Veräin mat deem Numm. So eis Bescheed, da setze mir en derbäi.",
     g1: "Passen a lafen gewënnt",
     g2: "Lëtzebuergesch fir d'éischt",
     g3: "Championnat, Coupen, Futsal, Eelefmeteren",
@@ -120,6 +124,7 @@
     each("[data-i18n]", function (el) { EN[el.getAttribute("data-i18n")] = el.textContent; });
     each("[data-i18n-html]", function (el) { EN[el.getAttribute("data-i18n-html")] = el.innerHTML; });
     each("[data-i18n-alt]", function (el) { EN[el.getAttribute("data-i18n-alt")] = el.getAttribute("alt"); });
+    each("[data-i18n-ph]", function (el) { EN[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder"); });
   }
 
   function setLang(next) {
@@ -136,6 +141,10 @@
     each("[data-i18n-alt]", function (el) {
       var k = el.getAttribute("data-i18n-alt");
       if (dict[k] !== undefined) el.setAttribute("alt", dict[k]);
+    });
+    each("[data-i18n-ph]", function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      if (dict[k] !== undefined) el.setAttribute("placeholder", dict[k]);
     });
     each("[data-lang-block]", function (el) { el.hidden = el.getAttribute("data-lang-block") !== lang; });
     each(".lang button", function (b) {
@@ -173,6 +182,57 @@
   each(".lang button", function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
+
+  // Club picker: every club in the game, as a grid of badges. Tap one to "play as" it.
+  (function () {
+    var grid = document.getElementById("club-grid"), clubs = window.VK_CLUBS;
+    if (!grid || !clubs) return;
+    var badge = document.getElementById("picked-badge"), nameEl = document.getElementById("picked-name");
+    var search = document.getElementById("club-search"), none = document.getElementById("club-none");
+    var buttons = [];
+
+    function art(c, lazy) {
+      if (c.b) {
+        var im = document.createElement("img");
+        im.src = "assets/clubs/" + c.b; im.alt = ""; im.width = 128; im.height = 128;
+        if (lazy) im.loading = "lazy";
+        return im;
+      }
+      var sh = document.createElement("span");   // no badge yet: a plain shield with the club's short name
+      sh.className = "shield"; sh.textContent = c.s;
+      return sh;
+    }
+    function pick(i, remember) {
+      var c = clubs[i];
+      badge.textContent = ""; badge.appendChild(art(c, false));
+      nameEl.textContent = c.n;
+      buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop");
+      if (remember) { try { localStorage.setItem("vking-club", c.s); } catch (e) { /* fine */ } }
+    }
+    clubs.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "club"; b.title = c.n; b.setAttribute("aria-label", c.n);
+      b.appendChild(art(c, true));
+      b.addEventListener("click", function () { pick(i, true); });
+      grid.appendChild(b); buttons.push(b);
+    });
+    function plain(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    search.addEventListener("input", function () {
+      var q = plain(search.value.trim()), shown = 0;
+      clubs.forEach(function (c, i) {
+        var hit = !q || plain(c.n).indexOf(q) !== -1;
+        buttons[i].hidden = !hit; if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+    });
+    var start = 0;
+    try {
+      var saved = localStorage.getItem("vking-club");
+      clubs.forEach(function (c, i) { if (c.s === saved) start = i; });
+    } catch (e) { /* fine */ }
+    pick(start, false);
+  })();
 
   // Contact form: send in the background so the visitor stays on the page.
   var form = document.getElementById("contact-form");
