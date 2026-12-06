@@ -120,6 +120,10 @@ section + section { border-top: 1px solid var(--line); }
 }
 .promise b { color: var(--ink); font-weight: 600; }
 
+.founder { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: var(--mute); font-size: 15px; line-height: 1.35; }
+.founder img { width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--gold); }
+.founder b { color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: 0.04em; }
+
 /* Contact */
 .contact .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; }
 form { display: grid; gap: 14px; }
