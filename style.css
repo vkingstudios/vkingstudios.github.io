@@ -36,6 +36,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 [hidden] { display: none !important; }
 
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 20; background: var(--gold); color: var(--navy); padding: 10px 14px; border-radius: 6px; font-weight: 600; }
+.skip:focus { left: 12px; }
+.count { color: var(--gold); font-weight: 600; white-space: nowrap; }
+
 /* Header */
 .top {
   position: sticky; top: 0; z-index: 5;

@@ -9,11 +9,27 @@
 <meta property="og:description" content="Play as yourself, at your club, with your teammates. Then the Greek gods turn up. Viktor's first game.">
 <meta property="og:image" content="https://vkingstudios.com/assets/share-viktor.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vkingstudios.com/">
+<meta property="og:site_name" content="VKing Studios">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Viktor on the pitch at his club with one foot on the ball">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1b2e">
+<link rel="canonical" href="https://vkingstudios.com/">
+<link rel="preload" as="image" href="assets/viktor-pitch.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://vkingstudios.com/#studio","name":"VKing Studios","url":"https://vkingstudios.com/","logo":"https://vkingstudios.com/assets/icon-180.png","areaServed":"LU"},
+{"@type":"VideoGame","name":"Demigods 2027","genre":"Arcade football","gamePlatform":"Windows","inLanguage":["lb","en"],"datePublished":"2027-01-09","author":{"@id":"https://vkingstudios.com/#studio"},"description":"Arcade football where you play as yourself, at your own club, with your real teammates. Then the gods of Greek myth turn up."}
+]}
+</script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
@@ -35,7 +51,7 @@
 <main id="top">
 
 <div class="hero">
-  <img class="hero-bg" src="assets/viktor-pitch.jpg" alt="Viktor on the pitch at his club, arms folded, one foot on the ball" width="1700" height="1300" data-i18n-alt="alt_hero">
+  <img class="hero-bg" src="assets/viktor-pitch.jpg" fetchpriority="high" alt="Viktor on the pitch at his club, arms folded, one foot on the ball" width="1700" height="1300" data-i18n-alt="alt_hero">
   <div class="wrap">
     <div class="hero-text">
       <p class="eyebrow" data-i18n="hero_eyebrow">Meet Viktor · VKing Studios</p>
@@ -45,7 +61,7 @@
         <a class="btn" href="#about" data-i18n="hero_cta1">Read Viktor's story</a>
         <a class="btn ghost" href="#game" data-i18n="hero_cta2">See the game</a>
       </div>
-      <p class="status"><b data-i18n="status_b">Launching Saturday 9 January 2027</b> <span data-i18n="status">at the Wanter Cup, FC Jeunesse Junglinster's indoor youth tournament. Come and play it there.</span></p>
+      <p class="status"><b data-i18n="status_b">Launching Saturday 9 January 2027</b> <span data-i18n="status">at the Wanter Cup, FC Jeunesse Junglinster's indoor youth tournament. Come and play it there.</span> <span class="count" id="countdown" hidden></span></p>
     </div>
   </div>
 </div>
@@ -54,7 +70,7 @@
   <div class="wrap">
     <div>
       <p class="eyebrow" data-i18n="about_eyebrow">Viktor's story</p>
-      <h2 data-i18n-html="about_h">Two dreams: <span>pro footballer and game maker</span></span></h2>
+      <h2 data-i18n-html="about_h">Two dreams: <span>pro footballer and game maker</span></h2>
       <p class="founder"><img src="assets/viktor-face.jpg" alt="" width="64" height="64"><span><b>Viktor</b><br><span data-i18n="about_role">Founder and game designer, VKing Studios</span></span></p>
     </div>
     <div>
@@ -79,7 +95,7 @@
 <section id="game">
   <div class="wrap">
     <p class="eyebrow" data-i18n="game_eyebrow">Demigods 2027 · the heart of the game</p>
-    <h2 data-i18n-html="game_h">Play as <span>yourself</span></span></h2>
+    <h2 data-i18n-html="game_h">Play as <span>yourself</span></h2>
     <p class="lead" data-i18n="game_lead">You are in the game. Your first name is on the pitch, your club's badge is on the shirt, and the players around you are your real teammates. The clubs you face are the ones you really meet at the weekend.</p>
     <div class="points">
       <div class="point">
@@ -142,7 +158,7 @@
 <section id="arena">
   <div class="wrap">
     <p class="eyebrow" data-i18n="arena_eyebrow">The fun part: Greek mythology</p>
-    <h2 data-i18n-html="arena_h">Then the gods <span>turn up</span></span></h2>
+    <h2 data-i18n-html="arena_h">Then the gods <span>turn up</span></h2>
     <p class="lead" data-i18n="arena_lead">That is the football. The fun is Greek mythology. Every player carries one gift from a god or hero, and in the Arena of the Gods the monsters join in. They are cartoon monsters: fierce on the pitch and funny everywhere else.</p>
     <div class="myths">
       <figure class="myth">
@@ -202,7 +218,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 VKing Studios, Luxembourg</span>
-    <span><a href="privacy.html" data-i18n="foot_privacy">Privacy and legal</a></span>
+    <span><a href="#top" data-i18n="foot_top">Back to top</a> &nbsp;·&nbsp; <a href="privacy.html" data-i18n="foot_privacy">Privacy and legal</a></span>
   </div>
 </footer>
 

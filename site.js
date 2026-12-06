@@ -19,6 +19,7 @@
     alt_t2: "De Viktor hält e Controller an d'Luucht",
     alt_t3: "De Viktor am Blazer iwwer dem Fussballdress, d'Äerm verschränkt, hie laacht",
     alt_club: "De Viktor op engem Hocker op der Tribün vum Veräin, de Controller an den Hänn, hie laacht a kuckt op den Terrain",
+    foot_top: "Zréck no uewen",
     t1: "Fussballspiller",
     t2: "Gamer",
     t3: "Grënner",
@@ -138,7 +139,23 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     document.documentElement.lang = lang;
+    countdown();
     try { localStorage.setItem("vking-lang", lang); } catch (e) { /* private window: fine */ }
+  }
+
+  // Days to the launch at the Wanter Cup (Saturday 9 January 2027, Luxembourg time).
+  function countdown() {
+    var el = document.getElementById("countdown");
+    if (!el) return;
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((Date.UTC(2027, 0, 9) - today) / 86400000);
+    if (days < 0) { el.hidden = true; return; }
+    var text;
+    if (lang === "lb") text = days === 0 ? "Haut ass et souwäit!" : (days === 1 ? "Nach 1 Dag." : "Nach " + days + " Deeg.");
+    else text = days === 0 ? "That is today!" : (days === 1 ? "1 day to go." : days + " days to go.");
+    el.textContent = text;
+    el.hidden = false;
   }
 
   remember();
