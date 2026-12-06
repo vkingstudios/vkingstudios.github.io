@@ -10,7 +10,9 @@ Files
                                Run that after every change to index.html or to the LB texts.
   news/wanter-cup-launch.html  the launch news, English
   lb/news/...                  the same in Luxembourgish (written by hand)
-  privacy.html                 privacy and legal note (both languages on one page)
+  fr/, de/                     the home page and the news in French and German (built the same way,
+                               from tools/texts_fr.json and tools/texts_de.json)
+  privacy.html                 privacy and legal note (English and Luxembourgish on one page)
   404.html                     "page not found"
   style.css                    colours and layout
   site.js                      Luxembourgish texts, language buttons, countdown, club picker, contact form

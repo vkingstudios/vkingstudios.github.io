@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://vkingstudios.com/</loc><lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/"/></url>
   <url><loc>https://vkingstudios.com/lb/</loc><lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/"/></url>
+  <url><loc>https://vkingstudios.com/fr/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/"/></url>
+  <url><loc>https://vkingstudios.com/de/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/"/></url>
   <url><loc>https://vkingstudios.com/news/wanter-cup-launch.html</loc><lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/news/wanter-cup-launch.html"/></url>
   <url><loc>https://vkingstudios.com/lb/news/wanter-cup-launch.html</loc><lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/news/wanter-cup-launch.html"/></url>
+  <url><loc>https://vkingstudios.com/fr/news/wanter-cup-launch.html</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/news/wanter-cup-launch.html"/></url>
+  <url><loc>https://vkingstudios.com/de/news/wanter-cup-launch.html</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vkingstudios.com/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="lb" href="https://vkingstudios.com/lb/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://vkingstudios.com/fr/news/wanter-cup-launch.html"/><xhtml:link rel="alternate" hreflang="de" href="https://vkingstudios.com/de/news/wanter-cup-launch.html"/></url>
   <url><loc>https://vkingstudios.com/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

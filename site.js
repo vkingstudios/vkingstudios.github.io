@@ -79,6 +79,7 @@
     q8a: "Fir d'éischt um Wanter Cup zu Jonglënster, e Samschdeg, den 9. Januar 2027. Do stinn eng Tëlee a Controller bei der Hal, fir datt jiddereen spille kann.",
     q9: "Wéi eng Sprooche schwätzt d'Spill?",
     q9a: "Lëtzebuergesch fir d'éischt, an Englesch ass ee Knäppchen ewech.",
+    clubs_all: "All 80 Veräiner am Spill",
     pick_as: "Du spills als",
     pick_h: "Wiel däi Veräin",
     pick_find: "Sich däi Veräin",
@@ -133,18 +134,23 @@
   };
 
   var MSG = {
-    en: {
-      sending: "Sending...",
-      ok: "Thank you. Your message is on its way and we will reply by email.",
-      fail: "Sorry, that did not send. Please try again in a moment.",
-      setup: "The contact form is not switched on yet. Please come back soon."
-    },
-    lb: {
-      sending: "Gëtt geschéckt...",
-      ok: "Merci. Deng Noriicht ass ënnerwee a mir äntweren per E-Mail.",
-      fail: "Dat huet leider net geklappt. Probéier et w.e.g. gläich nach eng Kéier.",
-      setup: "De Kontaktformulaire ass nach net ageschalt. Komm w.e.g. geschwënn erëm."
-    }
+    en: { sending: "Sending...", ok: "Thank you. Your message is on its way and we will reply by email.",
+          fail: "Sorry, that did not send. Please try again in a moment.", setup: "The contact form is not switched on yet. Please come back soon." },
+    lb: { sending: "Gëtt geschéckt...", ok: "Merci. Deng Noriicht ass ënnerwee a mir äntweren per E-Mail.",
+          fail: "Dat huet leider net geklappt. Probéier et w.e.g. gläich nach eng Kéier.", setup: "De Kontaktformulaire ass nach net ageschalt. Komm w.e.g. geschwënn erëm." },
+    fr: { sending: "Envoi en cours...", ok: "Merci. Ton message est en route et nous répondrons par e-mail.",
+          fail: "Désolé, l'envoi n'a pas fonctionné. Réessaie dans un instant.", setup: "Le formulaire de contact n'est pas encore activé. Reviens bientôt." },
+    de: { sending: "Wird gesendet...", ok: "Danke. Deine Nachricht ist unterwegs, und wir antworten per E-Mail.",
+          fail: "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", setup: "Das Kontaktformular ist noch nicht eingeschaltet. Bitte komm bald wieder." }
+  };
+
+  // The few texts the script itself writes (the countdown's end, the picker's button, the
+  // message it starts for a club), in every language the site has. %s is the club's name.
+  var RT = {
+    en: { out: "The game is out!", cta: "Get %s in the game", msg: "Our club: %s. We would like Demigods 2027 in our clubhouse." },
+    lb: { out: "D'Spill ass do!", cta: "%s an d'Spill bréngen", msg: "Eise Veräin: %s. Mir hätte gär Demigods 2027 an eiser Buvette." },
+    fr: { out: "Le jeu est sorti !", cta: "Fais entrer %s dans le jeu", msg: "Notre club : %s. Nous aimerions avoir Demigods 2027 dans notre club-house." },
+    de: { out: "Das Spiel ist da!", cta: "%s ins Spiel bringen", msg: "Unser Verein: %s. Wir hätten Demigods 2027 gern in unserem Vereinsheim." }
   };
 
   var EN = {};          // filled from the page the first time, so we can switch back
@@ -160,8 +166,9 @@
   }
 
   function setLang(next) {
-    lang = next === "lb" ? "lb" : "en";
-    var dict = lang === "lb" ? LB : EN;
+    lang = ["lb", "fr", "de"].indexOf(next) >= 0 ? next : "en";
+    // a page that exists once per language already carries its own text: nothing to swap
+    var dict = document.documentElement.getAttribute("data-page-lang") ? {} : (lang === "lb" ? LB : EN);
     each("[data-i18n]", function (el) {
       var k = el.getAttribute("data-i18n");
       if (dict[k] !== undefined) el.textContent = dict[k];
@@ -199,7 +206,7 @@
     var left = Math.floor((KICKOFF - Date.now()) / 1000);
     if (left <= 0) {
       clock.hidden = true;
-      label.textContent = lang === "lb" ? "D'Spill ass do!" : "The game is out!";
+      label.textContent = RT[lang].out;
       return;
     }
     document.getElementById("cd-d").textContent = Math.floor(left / 86400);
@@ -222,7 +229,7 @@
       b.addEventListener("click", function () {
         var to = b.getAttribute("data-lang");
         if (to === fixed) return;
-        var url = document.documentElement.getAttribute("data-lang-" + to) || (to === "lb" ? "/lb/" : "/");
+        var url = document.documentElement.getAttribute("data-lang-" + to) || (to === "en" ? "/" : "/" + to + "/");
         window.location.href = url + (window.location.hash || "");
       });
     });
@@ -248,14 +255,13 @@
     function label() {
       if (!cta) return;
       var n = nice(clubs[current].n);
-      cta.textContent = lang === "lb" ? n + " an d'Spill bréngen" : "Get " + n + " in the game";
+      cta.textContent = RT[lang].cta.replace("%s", n);
     }
     window.vkClubLabel = label;
     if (cta) cta.addEventListener("click", function () {
       if (!msg) return;
       var n = nice(clubs[current].n);
-      var text = lang === "lb" ? "Eise Veräin: " + n + ". Mir hätte gär Demigods 2027 an eiser Buvette."
-                               : "Our club: " + n + ". We would like Demigods 2027 in our clubhouse.";
+      var text = RT[lang].msg.replace("%s", n);
       if (!msg.value || msg.value === lastFill) { msg.value = text; lastFill = text; }
     });
 
