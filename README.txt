@@ -1,21 +1,22 @@
 VKing Studios website
 =====================
-Plain files, no build step. Upload everything in this folder to a GitHub
-repository and switch on GitHub Pages.
+Plain files, no build step except one: the Luxembourgish home page.
 
 Files
-  index.html     the home page (English text lives here)
-  privacy.html   privacy and legal note (English and Luxembourgish)
-  404.html       "page not found"
-  style.css      colours and layout
-  site.js        Luxembourgish text, language switch, contact form
-  assets/        logo, pictures from the game, Bebas Neue font (+ its licence)
-  .nojekyll      tells GitHub to serve the files as they are
+  index.html                   the home page, in English
+  lb/index.html                the home page in Luxembourgish. DO NOT EDIT BY HAND: it is built
+                               from index.html and the LB texts in site.js by
+                                   python3 tools/build_lb.py
+                               Run that after every change to index.html or to the LB texts.
+  news/wanter-cup-launch.html  the launch news, English
+  lb/news/...                  the same in Luxembourgish (written by hand)
+  privacy.html                 privacy and legal note (both languages on one page)
+  404.html                     "page not found"
+  style.css                    colours and layout
+  site.js                      Luxembourgish texts, language buttons, countdown, club picker, contact form
+  clubs.js                     the clubs in the picker (made from the game's club list)
+  sitemap.xml, robots.txt      what search engines are told
+  assets/                      logo, photos, club badges, Bebas Neue font (+ its licence)
 
-Three things to fill in before going public
-  1. Contact form: in index.html replace YOUR_FORM_ID with your Formspree code.
-  2. privacy.html: add the legal name and address of who runs the site, once decided.
-  3. Have a native speaker proofread the Luxembourgish text in site.js.
-
-Rules we keep: no photos, surnames, birthdays or contact details of children;
-no club, FLF, commune or kit-maker logos without written agreement.
+Contact form: delivered by Formspree (form "VKing Studios website").
+Still to do: a fluent speaker should proofread all the Luxembourgish.

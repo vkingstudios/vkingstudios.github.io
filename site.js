@@ -56,6 +56,29 @@
     w3_h: "Fir d'Veräiner",
     w3: "Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette.",
     get_cta: "Bréng däi Veräin an d'Spill",
+    nav_faq: "Froen",
+    faq_eyebrow: "Froen an Äntwerten",
+    faq_h: "Gutt <span>Froen</span>",
+    kick_more: "Liest méi iwwer de Start",
+    foot_news: "Neiegkeeten: de Start",
+    q1: "Wat ass Demigods 2027?",
+    q1a: "En Arcade-Fussballspill fir d'Buvette vum Fussballveräin. D'Kanner spillen als si selwer, fir hiren eegene Veräin, mat hire Frënn, géint déi aner Veräiner aus Lëtzebuerg.",
+    q2: "Wat fir e Spill ass et?",
+    q2a: "Retro-Arcade-Fussball: Pixel-Art, kuerz Matcher an einfach Steierung, déi e Kand vun néng Joer direkt versteet. Een oder zwee Spiller um selwechte Schierm.",
+    q3: "Wien huet et gemaach?",
+    q3a: "De Viktor, deen 10 Joer huet an zu Jonglënster Fussball spillt, hat d'Iddi an designt d'Spill. Säi Papp baut et mat him. VKing Studios ass dem Viktor säi Studio, an Demigods 2027 ass dat éischt Spill.",
+    q4: "Wéi kënnt mäi Veräin an d'Spill?",
+    q4a: "Wiel däi Veräin an der Lëscht uewen a schéck eis eng Noriicht. Mir riichten d'Spill mat dem Badge, de Faarwen an den Equippe vun dengem Veräin an, a mat de Virnimm vun de Spiller.",
+    q5: "Wat brauche mir fir ze spillen?",
+    q5a: "E Schierm, e klenge Computer an zwee Controller. Haut leeft d'Spill op Windows. Eng Versioun fir TV-Sticks ass geplangt.",
+    q6: "Ass et sécher fir Kanner?",
+    q6a: "Jo. D'Spill benotzt nëmme Virnimm a Pixel-Figuren. Et gëtt keng Fotoen, keng Reklamm, kee Chat a keen Online-Spill.",
+    q7: "Wou kënnt d'griichesch Mythologie an d'Spill?",
+    q7a: "All Spiller huet ee Kaddo vun engem griichesche Gott oder Held, an an der Arena vun de Gëtter maache Cartoon-Monstere wéi de Minotaurus beim Match mat. Um Terrain si se wëll, soss si se witzeg.",
+    q8: "Wéini a wou kann ech et ausprobéieren?",
+    q8a: "Fir d'éischt um Wanter Cup zu Jonglënster, e Samschdeg, den 9. Januar 2027. Do stinn eng Tëlee a Controller bei der Hal, fir datt jiddereen spille kann.",
+    q9: "Wéi eng Sprooche schwätzt d'Spill?",
+    q9a: "Lëtzebuergesch fir d'éischt, an Englesch ass ee Knäppchen ewech.",
     pick_as: "Du spills als",
     pick_h: "Wiel däi Veräin",
     pick_find: "Sich däi Veräin",
@@ -162,7 +185,9 @@
     document.documentElement.lang = lang;
     countdown();
     if (window.vkClubLabel) window.vkClubLabel();
-    try { localStorage.setItem("vking-lang", lang); } catch (e) { /* private window: fine */ }
+    if (!document.documentElement.getAttribute("data-page-lang")) {
+      try { localStorage.setItem("vking-lang", lang); } catch (e) { /* private window: fine */ }
+    }
   }
 
   // Live countdown to kick-off at the Wanter Cup: Saturday 9 January 2027, 13:30 in Luxembourg (12:30 UTC).
@@ -186,13 +211,30 @@
   setInterval(countdown, 1000);
 
   remember();
-  var start = null;
-  try { start = localStorage.getItem("vking-lang"); } catch (e) { /* ignore */ }
-  if (!start) start = (navigator.language || "").toLowerCase().indexOf("lb") === 0 ? "lb" : "en";
-  setLang(start);
-  each(".lang button", function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
-  });
+  // Pages that exist once per language (the home page, the news) say which they are with
+  // data-page-lang on <html>, and data-lang-en / data-lang-lb give the address of the other
+  // language. There the buttons go to that page: search engines can then read each language.
+  // Pages without it (the privacy note) swap their text in place, as before.
+  var fixed = document.documentElement.getAttribute("data-page-lang");
+  if (fixed) {
+    setLang(fixed);
+    each(".lang button", function (b) {
+      b.addEventListener("click", function () {
+        var to = b.getAttribute("data-lang");
+        if (to === fixed) return;
+        var url = document.documentElement.getAttribute("data-lang-" + to) || (to === "lb" ? "/lb/" : "/");
+        window.location.href = url + (window.location.hash || "");
+      });
+    });
+  } else {
+    var start = null;
+    try { start = localStorage.getItem("vking-lang"); } catch (e) { /* ignore */ }
+    if (!start) start = (navigator.language || "").toLowerCase().indexOf("lb") === 0 ? "lb" : "en";
+    setLang(start);
+    each(".lang button", function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+  }
 
   // Club picker: every club in the game, as a grid of badges. Tap one to "play as" it.
   (function () {
@@ -220,7 +262,7 @@
     function art(c, lazy) {
       if (c.b) {
         var im = document.createElement("img");
-        im.src = "assets/clubs/" + c.b; im.alt = ""; im.width = 128; im.height = 128;
+        im.src = "/assets/clubs/" + c.b; im.alt = ""; im.width = 128; im.height = 128;
         if (lazy) im.loading = "lazy";
         return im;
       }
