@@ -7,14 +7,13 @@
     nav_about: "De Viktor",
     nav_game: "D'Spill",
     nav_arena: "Monsteren",
-    nav_club: "Buvette",
     nav_contact: "Kontakt",
     hero_eyebrow: "De Viktor · Fussballspiller. Gamer. Grënner.",
     hero_h: "Spill als du selwer, <span>an dengem eegene Veräin</span>",
     hero_lead: "Spill Demigods 2027 an denger Buvette, als du selwer an als deng Equipe, a fuerder aner Lëtzebuerger Equippen eraus.",
     hero_cta1: "Fann däi Veräin",
     hero_cta2: "Léier de Viktor kennen",
-    kick_where: "Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027 · 13:30",
+    kick_where: "Komm a spill et um Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027 · 13:30",
     kick_title: "Ustouss an",
     cd_d: "Deeg",
     cd_h: "Stonnen",
@@ -30,9 +29,8 @@
     alt_t2: "De Viktor hält e Controller an d'Luucht",
     alt_t3: "De Viktor am Blazer iwwer dem Fussballdress, d'Äerm verschränkt, hie laacht",
     alt_club: "De Viktor op engem Hocker op der Tribün vum Veräin, de Controller an den Hänn, hie laacht a kuckt op den Terrain",
-    about_eyebrow: "Dat ass de Viktor",
-    about_h: "Profifussballer. <span>Spillmécher.</span>",
-    about_lead: "Ech sinn de Viktor. Ech hunn 10 Joer an zwee Dreem: Profifussballer ginn a meng eege Spiller bauen. Demigods 2027 ass Spill Nummer eent.",
+    about_eyebrow: "Wien huet et gemaach",
+    about_h: "Dat ass de <span>Viktor, 10</span>",
     t1: "Fussballspiller",
     t2: "Gamer",
     t3: "Grënner",
@@ -47,13 +45,21 @@
     p2: "Däi Badge, deng Faarwen, däin Terrain. 80 Lëtzebuerger Veräiner sinn am Spill.",
     p3_h: "Mat denge Frënn",
     p3: "Pass op si am Spill. Zwee Spiller, ee Schierm.",
+    nav_get: "Fir däi Veräin",
+    get_eyebrow: "Wat s du kriss",
+    get_h: "Ee Spill. <span>De ganze Veräin.</span>",
+    get_lead: "Gemaach fir d'Buvette. D'U9, d'U11 an d'U13 ronderëm ee Schierm: si spillen als si selwer a wuessen als ee Veräin zesummen.",
+    w1_h: "Fir d'Spiller",
+    w1: "Du, däi Virnumm an deng Frënn, an de Faarwe vun dengem Veräin.",
+    w2_h: "Fir d'Elteren",
+    w2: "Nëmme Virnimm a Pixel-Figuren. Keng Reklamm, kee Chat.",
+    w3_h: "Fir d'Veräiner",
+    w3: "Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette.",
+    get_cta: "Bréng däi Veräin an d'Spill",
     pick_as: "Du spills als",
     pick_h: "Wiel däi Veräin",
     pick_find: "Sich däi Veräin",
     pick_none: "Nach kee Veräin mat deem Numm. So eis Bescheed, da setze mir en derbäi.",
-    g1: "Passen a lafen gewënnt",
-    g2: "Lëtzebuergesch fir d'éischt",
-    g3: "Championnat, Coupen, Futsal, Eelefmeteren",
     arena_eyebrow: "De Spaass",
     arena_h: "Dann kommen <span>d'Gëtter</span>",
     arena_lead: "Cartoon-Monsteren aus der griichescher Mythologie stiermen den Terrain. Wëll am Spill, witzeg iwwerall soss.",
@@ -154,6 +160,7 @@
     });
     document.documentElement.lang = lang;
     countdown();
+    if (window.vkClubLabel) window.vkClubLabel();
     try { localStorage.setItem("vking-lang", lang); } catch (e) { /* private window: fine */ }
   }
 
@@ -192,7 +199,22 @@
     if (!grid || !clubs) return;
     var badge = document.getElementById("picked-badge"), nameEl = document.getElementById("picked-name");
     var search = document.getElementById("club-search"), none = document.getElementById("club-none");
-    var buttons = [];
+    var buttons = [], current = 0, lastFill = "";
+    var cta = document.getElementById("picked-cta"), msg = document.querySelector("#contact-form textarea");
+    function nice(n) { return n.toLowerCase().replace(/(^|[\s\/\-'])([a-zà-ÿ])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+    function label() {
+      if (!cta) return;
+      var n = nice(clubs[current].n);
+      cta.textContent = lang === "lb" ? n + " an d'Spill bréngen" : "Get " + n + " in the game";
+    }
+    window.vkClubLabel = label;
+    if (cta) cta.addEventListener("click", function () {
+      if (!msg) return;
+      var n = nice(clubs[current].n);
+      var text = lang === "lb" ? "Eise Veräin: " + n + ". Mir hätte gär Demigods 2027 an eiser Buvette."
+                               : "Our club: " + n + ". We would like Demigods 2027 in our clubhouse.";
+      if (!msg.value || msg.value === lastFill) { msg.value = text; lastFill = text; }
+    });
 
     function art(c, lazy) {
       if (c.b) {
@@ -211,6 +233,7 @@
       nameEl.textContent = c.n;
       buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
       badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop");
+      current = i; label();
     }
     clubs.forEach(function (c, i) {
       var b = document.createElement("button");
