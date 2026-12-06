@@ -12,7 +12,7 @@
     hero_lead: "De Viktor ass e Jong vun 10 Joer, dee Fussball, Gaming an Entrepreneurship gär huet. Hien huet scho virun Banke gepitcht, op Däitsch. Elo huet hie säin eegene Spillstudio gegrënnt, an Demigods 2027 ass säin éischt Spill: spill als du selwer, an dengem eegene Veräin, mat denge richtege Matspiller. Dann kommen d'Gëtter vun der griichescher Mythologie.",
     hero_cta1: "Dem Viktor seng Geschicht",
     hero_cta2: "D'Spill kucken",
-    status_b: "Start am Januar 2027",
+    status_b: "Start e Samschdeg, den 9. Januar 2027",
     status: "um Wanter Cup, dem Jugend-Halenturnéier vum FC Jeunesse Jonglënster. Komm a spill et do.",
     alt_minotaur: "E Cartoon-Minotaurus schnauft op engem Sandterrain",
     game_eyebrow: "Demigods 2027 · d'Häerz vum Spill",
@@ -81,7 +81,7 @@
     club_cta: "Fro no fir Är Buvette",
     hero_h: "10 Joer al. <span>Fussballspiller. Gamer. Grënner.</span>",
     launch_b: "Éischten ëffentlechen Optrëtt:",
-    launch: "de Wanter Cup zu Jonglënster, Ufank Januar 2027 (Datum gëtt nach matgedeelt). Bei der Hal steet eng Tëlee mat Controller, sou datt jiddereen um Turnéier spille kann.",
+    launch: "de Wanter Cup am Centre polyvalent Gaston Stein zu Jonglënster, e Samschdeg, den 9. Januar 2027. Bei der Hal steet eng Tëlee mat Controller, sou datt jiddereen um Turnéier spille kann.",
     priv_back: "Zréck op d'Haaptsäit"
   };
 
