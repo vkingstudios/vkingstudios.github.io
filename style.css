@@ -94,7 +94,7 @@ section { scroll-margin-top: 84px; }   /* the sticky header must not cover a sec
 }
 .screen img { width: 100%; }
 .status {
-  display: inline-block; margin-top: 26px; padding: 6px 12px; border-radius: 999px;
+  display: inline-block; max-width: 34em; line-height: 1.45; margin-top: 26px; padding: 6px 12px; border-radius: 14px;
   border: 1px solid var(--line); color: var(--mute); font-size: 14px;
 }
 .status b { color: var(--gold); font-weight: 600; }
@@ -105,7 +105,9 @@ section { scroll-margin-top: 84px; }   /* the sticky header must not cover a sec
 .point h3 { font-size: 28px; color: var(--gold); margin-bottom: 8px; }
 .point p { margin: 0; color: var(--mute); font-size: 16px; }
 
-p.cta { margin-top: 32px; }
+p.cta { margin-top: 24px; }
+.launch { margin: 32px 0 0; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 10px; max-width: 46em; }
+.launch b { color: var(--gold); font-weight: 600; }
 
 /* Myths */
 .myths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
