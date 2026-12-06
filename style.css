@@ -48,6 +48,42 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .top .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px; flex-wrap: wrap; }
 .top .brand img { height: 46px; width: auto; }
+.top .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.crownv { position: relative; display: block; height: 52px; aspect-ratio: 301 / 280; flex: none; }
+.top .brand .crownv img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crownv .cv-c { opacity: 0; transform-origin: 50% 36%; }
+.crownv.go .cv-c { animation: crown-drop 1.3s 0.2s both; }
+.crownv.done .cv-c { opacity: 1; }
+.brand:hover .crownv.done .cv-c, .brand:focus-visible .crownv.done .cv-c { animation: crown-hop 0.45s; }
+.brandname { display: flex; flex-direction: column; font-family: var(--display); line-height: 0.9; }
+.brandname .bn-1 { font-size: 34px; letter-spacing: 0.02em; color: #f7f7f4; }
+.brandname .bn-1 b { font-weight: 400; color: #f5b81c; }
+.brandname .bn-2 { font-size: 13px; letter-spacing: 0.34em; color: var(--mute); margin-top: 3px; }
+@keyframes crown-drop {
+  0%   { opacity: 0; transform: translateY(-130%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  8%   { opacity: 1; }
+  32%  { opacity: 1; transform: translateY(0) scale(1.1, 0.84); animation-timing-function: ease-out; }
+  40%  { transform: translateY(-4%) scale(1, 1); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  52%  { transform: translateY(-22%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  66%  { transform: translateY(0) scale(1.05, 0.92); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  78%  { transform: translateY(-7%) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  90%  { transform: translateY(0) scale(1.02, 0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1, 1); }
+}
+@keyframes crown-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-16%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  80% { transform: translateY(0) scale(1.04, 0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crownv .cv-c { opacity: 1; animation: none !important; }
+}
+@media (max-width: 480px) {
+  .top .wrap { padding-top: 8px; padding-bottom: 6px; }
+  .crownv { height: 44px; }
+  .brandname .bn-1 { font-size: 28px; }
+  .brandname .bn-2 { font-size: 11px; }
+}
 .top nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
 .top nav a {
   font-family: var(--display); font-size: 21px; letter-spacing: 0.08em;

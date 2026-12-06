@@ -3,6 +3,42 @@
 (function () {
   "use strict";
 
+  // The header logo: the crowned V, with the crown dropping onto the V and bouncing when the page
+  // opens (and a little hop when you point at it). Without this script the plain logo.png stays.
+  (function () {
+    var img = document.querySelector(".top .brand img");
+    if (!img) return;
+    var base = (img.getAttribute("src") || "").replace(/logo\.png.*$/, "");
+    var link = img.parentNode;
+    var box = document.createElement("span");
+    box.className = "crownv";
+    box.setAttribute("aria-hidden", "true");
+    var v = new Image(), c = new Image();
+    v.className = "cv-v"; c.className = "cv-c";
+    v.alt = ""; c.alt = "";
+    var name = document.createElement("span");
+    name.className = "brandname";
+    name.setAttribute("aria-hidden", "true");
+    name.innerHTML = '<span class="bn-1"><b>V</b>KING</span><span class="bn-2">STUDIOS</span>';
+    var left = 2, started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      box.classList.add("go");
+      setTimeout(function () { box.classList.remove("go"); box.classList.add("done"); }, 1800);
+    }
+    function loaded() { left -= 1; if (left <= 0) go(); }
+    v.onload = loaded; c.onload = loaded;
+    v.onerror = c.onerror = function () { box.classList.add("done"); };
+    v.src = base + "logo-v.png";
+    c.src = base + "logo-crown.png";
+    box.appendChild(v); box.appendChild(c);
+    link.setAttribute("aria-label", "VKing Studios");
+    link.replaceChild(box, img);
+    link.appendChild(name);
+    setTimeout(go, 2500);
+  })();
+
   var LB = {
     nav_about: "De Viktor",
     nav_game: "D'Spill",
