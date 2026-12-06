@@ -36,7 +36,7 @@
     t3: "Grënner",
     t1p: "Ech spille gär Fussball, genee wéi s du.",
     t2p: "Ech game gär, genee wéi s du.",
-    t3p: "Dofir hunn ech e Studio gegrënnt an d'Spill gemaach, dat mir zwee spille wëllen.",
+    t3p: "Dofir hunn ech VKing Studios gegrënnt an d'Spill gemaach, dat mir zwee spille wëllen.",
     game_h: "Spill als <span>du selwer</span>",
     game_lead: "Däin Numm. Däi Veräin. Deng richteg Frënn.",
     p1_h: "Als du selwer",
@@ -104,6 +104,7 @@
     f_privacy: "Mir benotzen dat, wat s de schécks, nëmme fir dir ze äntwerten.",
     f_privacy_link: "Dateschutz",
     foot_privacy: "Dateschutz a Rechtleches",
+    foot_what: "Spillstudio a Mécher vun Demigods 2027",
     foot_top: "Zréck no uewen",
     priv_back: "Zréck op d'Haaptsäit"
   };
