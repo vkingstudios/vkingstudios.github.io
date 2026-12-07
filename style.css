@@ -87,8 +87,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   .crownv .cv-c { opacity: 1; animation: none !important; }
 }
-@media (max-width: 480px) {
+@media (max-width: 1000px) {
   .top .wrap { padding-top: 8px; padding-bottom: 6px; }
+}
+@media (max-width: 480px) {
   .crownv, .top .brand img.brandname { height: 46px; }
 }
 .top nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
