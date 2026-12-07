@@ -25,7 +25,31 @@
       if (started) return;
       started = true;
       box.classList.add("go");
-      setTimeout(function () { box.classList.remove("go"); box.classList.add("done"); }, 1800);
+      setTimeout(function () { box.classList.remove("go"); box.classList.add("done"); zap(); }, 1800);
+    }
+    // Zeus's gold bolt: once the crown has settled, lightning cracks through the logo and out of
+    // the point of the V, and the logo glows for a moment. Skipped for reduced motion.
+    function zap() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ns = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "cv-bolt");
+      svg.setAttribute("viewBox", "0 0 60 100");
+      var pts = "34,0 18,24 36,32 14,58 30,64 10,98";
+      [["#ffc81e", "7", "0.45"], ["#ffc81e", "3.6", "1"], ["#fff6cf", "1.4", "1"]].forEach(function (a) {
+        var pl = document.createElementNS(ns, "polyline");
+        pl.setAttribute("points", pts);
+        pl.setAttribute("fill", "none");
+        pl.setAttribute("stroke", a[0]);
+        pl.setAttribute("stroke-width", a[1]);
+        pl.setAttribute("stroke-opacity", a[2]);
+        pl.setAttribute("stroke-linejoin", "miter");
+        pl.setAttribute("stroke-linecap", "round");
+        svg.appendChild(pl);
+      });
+      box.appendChild(svg);
+      box.classList.add("zap");
+      setTimeout(function () { box.classList.remove("zap"); if (svg.parentNode) svg.parentNode.removeChild(svg); }, 700);
     }
     function loaded() { left -= 1; if (left <= 0) go(); }
     v.onload = loaded; c.onload = loaded;

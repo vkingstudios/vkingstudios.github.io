@@ -56,6 +56,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .crownv.done .cv-c { opacity: 1; }
 .brand:hover .crownv.done .cv-c, .brand:focus-visible .crownv.done .cv-c { animation: crown-hop 0.45s; }
 .top .brand img.brandname { height: 56px; width: auto; display: block; }
+.crownv .cv-bolt { position: absolute; left: 50%; top: 88%; width: 46px; height: 78px; margin-left: -26px; pointer-events: none; z-index: 3;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 30, 0.9)); animation: bolt-flash 0.6s both; }
+.crownv.zap { animation: zap-glow 0.6s; }
+.crownv.zap .cv-c { animation: crown-hop 0.4s; }
+@keyframes bolt-flash {
+  0% { opacity: 0; } 4% { opacity: 1; } 22% { opacity: 1; } 28% { opacity: 0.2; } 36% { opacity: 1; } 55% { opacity: 0.9; } 100% { opacity: 0; }
+}
+@keyframes zap-glow {
+  0%, 100% { filter: none; }
+  6% { filter: brightness(1.7) drop-shadow(0 0 14px rgba(255, 210, 60, 0.95)); }
+  40% { filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 210, 60, 0.6)); }
+}
 @keyframes crown-drop {
   0%   { opacity: 0; transform: translateY(-130%); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
   8%   { opacity: 1; }
