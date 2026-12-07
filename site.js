@@ -27,15 +27,32 @@
       box.classList.add("go");
       setTimeout(function () { box.classList.remove("go"); box.classList.add("done"); zap(); }, 1800);
     }
-    // Zeus's gold bolt: once the crown has settled, lightning cracks through the logo and out of
-    // the point of the V, and the logo glows for a moment. Skipped for reduced motion.
+    // Zeus's gold bolt: once the crown has settled, lightning strikes the logo from the side and
+    // the logo glows for a moment. With room in the margin it comes in level from the left and
+    // hits the corner of the V; on a narrow screen it comes in from the right, over the top of
+    // the lettering, and hits the crown. Skipped for reduced motion.
     function zap() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var ns = "http://www.w3.org/2000/svg";
+      var r = box.getBoundingClientRect();
+      var fromLeft = r.left >= 80;
+      var w = fromLeft ? Math.min(150, Math.round(r.left - 10)) : Math.min(130, Math.round(window.innerWidth - r.right - 8));
+      if (w < 40) return;
+      var h = fromLeft ? 44 : 22;
       var svg = document.createElementNS(ns, "svg");
       svg.setAttribute("class", "cv-bolt");
-      svg.setAttribute("viewBox", "0 0 60 100");
-      var pts = "34,0 18,24 36,32 14,58 30,64 10,98";
+      svg.setAttribute("viewBox", "0 0 100 " + h);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.style.width = w + "px";
+      svg.style.height = h + "px";
+      if (fromLeft) {            // the tip lands on the V's top-left corner
+        svg.style.left = (r.width * 0.06 - w) + "px";
+        svg.style.top = (r.height * 0.31 - h * 0.5) + "px";
+      } else {                   // the tip lands on the right-hand side of the crown
+        svg.style.left = (r.width * 0.78) + "px";
+        svg.style.top = (r.height * 0.14 - h * 0.5) + "px";
+      }
+      var pts = fromLeft ? "0,14 20,32 36,8 56,34 72,12 100,22" : "100,6 80,17 62,4 42,18 24,7 0,11";
       [["#ffc81e", "7", "0.45"], ["#ffc81e", "3.6", "1"], ["#fff6cf", "1.4", "1"]].forEach(function (a) {
         var pl = document.createElementNS(ns, "polyline");
         pl.setAttribute("points", pts);
@@ -45,6 +62,7 @@
         pl.setAttribute("stroke-opacity", a[2]);
         pl.setAttribute("stroke-linejoin", "miter");
         pl.setAttribute("stroke-linecap", "round");
+        pl.setAttribute("vector-effect", "non-scaling-stroke");
         svg.appendChild(pl);
       });
       box.appendChild(svg);
