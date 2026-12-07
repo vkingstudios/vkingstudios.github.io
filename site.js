@@ -16,10 +16,10 @@
     var v = new Image(), c = new Image();
     v.className = "cv-v"; c.className = "cv-c";
     v.alt = ""; c.alt = "";
-    var name = document.createElement("span");
+    var name = new Image();          // the designer's own lettering: KING over STUDIOS
     name.className = "brandname";
-    name.setAttribute("aria-hidden", "true");
-    name.innerHTML = '<span class="bn-1"><b>V</b>KING</span><span class="bn-2">STUDIOS</span>';
+    name.alt = "";
+    name.src = base + "logo-name.png";
     var left = 2, started = false;
     function go() {
       if (started) return;
