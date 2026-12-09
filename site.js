@@ -132,7 +132,7 @@
     w2_h: "Fir d'Elteren",
     w2: "Nëmme Virnimm a Pixel-Figuren. Keng Reklamm, kee Chat.",
     w3_h: "Fir d'Veräiner",
-    w3: "Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette.",
+    w3: "Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette, vun engem Laptop aus gespillt.",
     get_cta: "Bréng däi Veräin an d'Spill",
     nav_faq: "Froen",
     faq_eyebrow: "Froen an Äntwerten",
@@ -148,7 +148,7 @@
     q4: "Wéi kënnt mäi Veräin an d'Spill?",
     q4a: "Luet d'Veräinsblat vun eiser Säit „Bréngt Äre Veräin an d'Spill“ erof, fëllt Är Equippen, d'Virnimm an d'Sponsoren aus a schéckt et zréck. Mir riichten d'Spill mat dem Badge, de Faarwen an den Equippe vun Ärem Veräin an.",
     q5: "Wat brauche mir fir ze spillen?",
-    q5a: "E Schierm, e klenge Computer an zwee Controller. Haut leeft d'Spill op Windows. Eng Versioun fir TV-Sticks ass geplangt.",
+    q5a: "E Windows-Laptop oder e klenge PC, mat engem HDMI-Kabel un d'Tëlee an der Buvette ugeschloss, an zwee Controller. Eng Versioun, déi direkt vun engem TV-Stick leeft, ass geplangt.",
     q6: "Ass et sécher fir Kanner?",
     q6a: "Jo. D'Spill benotzt nëmme Virnimm a Pixel-Figuren. Et gëtt keng Fotoen, keng Reklamm, kee Chat a keen Online-Spill.",
     q7: "Wou kënnt d'griichesch Mythologie an d'Spill?",
@@ -232,10 +232,10 @@
   // The few texts the script itself writes (the countdown's end, the picker's button, the
   // message it starts for a club), in every language the site has. %s is the club's name.
   var RT = {
-    en: { out: "The game is out!", cta: "Get %s in the game", msg: "Our club: %s. We would like Demigods 2027 in our clubhouse." },
-    lb: { out: "D'Spill ass do!", cta: "%s an d'Spill bréngen", msg: "Eise Veräin: %s. Mir hätte gär Demigods 2027 an eiser Buvette." },
-    fr: { out: "Le jeu est sorti !", cta: "Fais entrer %s dans le jeu", msg: "Notre club : %s. Nous aimerions avoir Demigods 2027 dans notre club-house." },
-    de: { out: "Das Spiel ist da!", cta: "%s ins Spiel bringen", msg: "Unser Verein: %s. Wir hätten Demigods 2027 gern in unserem Vereinsheim." }
+    en: { kick: "Kick-off in", out: "The game is out!", cta: "Get %s in the game", msg: "Our club: %s. We would like Demigods 2027 in our clubhouse." },
+    lb: { kick: "Ustouss an", out: "D'Spill ass do!", cta: "%s an d'Spill bréngen", msg: "Eise Veräin: %s. Mir hätte gär Demigods 2027 an eiser Buvette." },
+    fr: { kick: "Coup d'envoi dans", out: "Le jeu est sorti !", cta: "Fais entrer %s dans le jeu", msg: "Notre club : %s. Nous aimerions avoir Demigods 2027 dans notre club-house." },
+    de: { kick: "Anstoß in", out: "Das Spiel ist da!", cta: "%s ins Spiel bringen", msg: "Unser Verein: %s. Wir hätten Demigods 2027 gern in unserem Vereinsheim." }
   };
 
   var EN = {};          // filled from the page the first time, so we can switch back
@@ -298,6 +298,7 @@
     document.getElementById("cd-h").textContent = two(Math.floor(left % 86400 / 3600));
     document.getElementById("cd-m").textContent = two(Math.floor(left % 3600 / 60));
     document.getElementById("cd-s").textContent = two(left % 60);
+    label.textContent = RT[lang].kick;   // without the script the label gives the date instead
     clock.hidden = false;
   }
   setInterval(countdown, 1000);
@@ -387,6 +388,25 @@
     });
     try { localStorage.removeItem("vking-club"); } catch (e) { /* fine */ }
     pick(0, false);   // always opens on our own club, Junglinster (first in the list)
+  })();
+
+  // Launch news sign-up: one email field and a consent box, sent like the contact form.
+  (function () {
+    var nf = document.getElementById("notify-form");
+    if (!nf || !window.fetch) return;
+    var nnote = nf.querySelector(".note"), nbtn = nf.querySelector("button[type=submit]");
+    nf.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      nbtn.disabled = true;
+      fetch(nf.action, { method: "POST", body: new FormData(nf), headers: { "Accept": "application/json" } })
+        .then(function (r) {
+          nnote.hidden = false;
+          if (r.ok) { nnote.className = "note ok"; nnote.textContent = nf.getAttribute("data-ok"); nf.reset(); }
+          else { nnote.className = "note bad"; nnote.textContent = nf.getAttribute("data-bad"); }
+        })
+        .catch(function () { nnote.hidden = false; nnote.className = "note bad"; nnote.textContent = nf.getAttribute("data-bad"); })
+        .then(function () { nbtn.disabled = false; });
+    });
   })();
 
   // Contact form: send in the background so the visitor stays on the page.

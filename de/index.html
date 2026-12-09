@@ -70,7 +70,7 @@
         <a class="btn ghost" href="#about" data-i18n="hero_cta2">Lerne Viktor kennen</a>
       </div>
       <div class="kick" id="kick">
-        <p class="kick-title" id="kick-label" data-i18n="kick_title">Anstoß in</p>
+        <p class="kick-title" id="kick-label" data-i18n="kick_title">Anstoß: Samstag, 9. Januar 2027</p>
         <div class="clock" id="clock" role="timer" aria-live="off" hidden>
           <span><b id="cd-d">0</b><small data-i18n="cd_d">Tage</small></span>
           <span><b id="cd-h">00</b><small data-i18n="cd_h">Stunden</small></span>
@@ -79,6 +79,20 @@
         </div>
         <p class="kick-where" data-i18n="kick_where">Komm und spiel es beim Wanter Cup · Junglinster · Samstag, 9. Januar 2027 · 13:30 Uhr</p>
         <p class="kick-more"><a href="/de/news/wanter-cup-launch.html" data-i18n="kick_more">Mehr über den Start lesen</a></p>
+        <form class="notify" id="notify-form" action="https://formspree.io/f/mvkrowyd" method="POST" data-ok="Danke! Sie stehen auf der Liste." data-bad="Das hat nicht geklappt. Bitte noch einmal versuchen oder uns unten schreiben.">
+          <p class="notify-h">Neuigkeiten zum Start erhalten</p>
+          <p class="notify-p">Eine kurze E-Mail, wenn Demigods 2027 bereit für Vereinsheime ist, und ab und zu eine vorher. Für Eltern, Trainer und Vereine.</p>
+          <div class="notify-row">
+            <label class="sr" for="notify-email">Ihre E-Mail</label>
+            <input type="email" id="notify-email" name="email" autocomplete="email" required maxlength="200" placeholder="Ihre E-Mail">
+            <button class="btn" type="submit">Auf dem Laufenden halten</button>
+          </div>
+          <label class="notify-ok"><input type="checkbox" name="consent" value="yes" required> Ich bin erwachsen und möchte E-Mails zu Demigods 2027 erhalten. Ich kann sie jederzeit per Antwort abbestellen. <a href="/privacy.html#news">Datenschutz</a></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="_subject" value="Launch news sign-up (DE)">
+          <input type="hidden" name="list" value="launch-news">
+          <p class="note" role="status" hidden></p>
+        </form>
       </div>
     </div>
   </div>
@@ -91,13 +105,24 @@
     <p class="eyebrow">Demigods 2027 · a VKing Studios game</p>
     <h2 data-i18n-html="game_h">Spiel als <span>du selbst</span></h2>
     <p class="lead" data-i18n="game_lead">Dein Name. Dein Verein. Deine echten Freunde.</p>
+    <div class="shots">
+      <figure class="shot-main">
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/clips/demigods-gods.jpg" width="960" height="540" aria-label="Echte Spielszene: Junglinster gegen die Olympier auf dem Olymp.">
+          <source src="/assets/clips/demigods-gods.mp4" type="video/mp4">
+        </video>
+        <figcaption>Echte Spielszene: Junglinster gegen die Olympier auf dem Olymp.</figcaption>
+      </figure>
+      <figure><img src="/assets/clips/wanter-hall.jpg" alt="Ein Spiel in der Halle" width="960" height="540" loading="lazy"><figcaption>Ein Spiel in der Halle</figcaption></figure>
+      <figure><img src="/assets/clips/demigods-wanter.jpg" alt="Die Wanter-Cup-Eröffnung" width="960" height="540" loading="lazy"><figcaption>Die Wanter-Cup-Eröffnung</figcaption></figure>
+      <figure><img src="/assets/clips/gods-still.jpg" alt="Der Olymp" width="960" height="540" loading="lazy"><figcaption>Der Olymp</figcaption></figure>
+    </div>
     <p class="home-clip"><a class="btn" href="/de/demigods.html">In Aktion ansehen</a></p>
     <div class="picker" id="picker">
       <div class="picked" aria-live="polite">
         <div class="picked-badge" id="picked-badge"></div>
         <p class="picked-as" data-i18n="pick_as">Du spielst für</p>
-        <p class="picked-name" id="picked-name"></p>
-        <a class="btn" id="picked-cta" href="#contact"></a>
+        <p class="picked-name" id="picked-name">Jeunesse Junglinster</p>
+        <a class="btn" id="picked-cta" href="#contact">Deinen Verein ins Spiel bringen</a>
       </div>
       <div class="pick-side">
         <h3 data-i18n="pick_h">Wähle deinen Verein</h3>
@@ -144,7 +169,7 @@
       </div>
       <div class="point">
         <h3 data-i18n="w3_h">Für Vereine</h3>
-        <p data-i18n="w3">Euer Wappen, eure Farben und die Namen eurer Sponsoren, auf dem Fernseher im Vereinsheim.</p>
+        <p data-i18n="w3">Euer Wappen, eure Farben und die Namen eurer Sponsoren, auf dem Fernseher im Vereinsheim, gespielt von einem angeschlossenen Laptop.</p>
       </div>
     </div>
     <p class="cta"><a class="btn" href="#contact" data-i18n="get_cta">Bring deinen Verein ins Spiel</a> <a class="btn ghost" href="/de/clubs.html" data-i18n="get_how">So funktioniert es</a></p>
@@ -186,7 +211,7 @@
       </details>
       <details>
         <summary data-i18n="q5">Was brauchen wir zum Spielen?</summary>
-        <p data-i18n="q5a">Einen Bildschirm, einen kleinen Computer und zwei Controller. Heute läuft das Spiel unter Windows. Eine Version für TV-Sticks ist geplant.</p>
+        <p data-i18n="q5a">Einen Windows-Laptop oder kleinen PC, per HDMI-Kabel an den Fernseher im Vereinsheim angeschlossen, und zwei Controller. Eine Version, die direkt von einem TV-Stick läuft, ist geplant.</p>
       </details>
       <details>
         <summary data-i18n="q6">Ist es sicher für Kinder?</summary>

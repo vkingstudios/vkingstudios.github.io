@@ -37,7 +37,7 @@ T = {
   "facts": [
     ["Players", "One or two, on one screen, with game controllers."],
     ["For", "Children from about 8 to 13, and their parents and coaches."],
-    ["Runs on", "Windows. A version for TV sticks is planned."],
+    ["Runs on", "A Windows laptop or PC, plugged into the TV with an HDMI cable. A version for TV sticks is planned."],
     ["Safe", "First names and pixel characters only. No photos, no adverts, no chat, no online play."],
     ["Made by", "Viktor, aged 10, who came up with it and designs it, and his dad, who builds it with him."],
   ],
@@ -81,7 +81,7 @@ T = {
   "facts": [
     ["Spiller", "Een oder zwee, op engem Schierm, mat Gamecontrolleren."],
     ["Fir", "Kanner vu ronn 8 bis 13 Joer, an hir Elteren an Trainer."],
-    ["Leeft op", "Windows. Eng Versioun fir TV-Sticks ass geplangt."],
+    ["Leeft op", "E Windows-Laptop oder PC, mat engem HDMI-Kabel un d'Tëlee ugeschloss. Eng Versioun fir TV-Sticks ass geplangt."],
     ["Sécher", "Just Virnimm a Pixel-Figuren. Keng Fotoen, keng Reklamm, keen Chat, keen Online-Spill."],
     ["Gemaach vum", "Viktor, 10 Joer al, deen d'Iddi hat an et designt, a sengem Papp, deen et mat him baut."],
   ],
@@ -125,7 +125,7 @@ T = {
   "facts": [
     ["Joueurs", "Un ou deux, sur un seul écran, avec des manettes."],
     ["Pour", "Les enfants d'environ 8 à 13 ans, leurs parents et leurs entraîneurs."],
-    ["Fonctionne sur", "Windows. Une version pour clés TV est prévue."],
+    ["Fonctionne sur", "Un ordinateur portable ou PC sous Windows, branché à la télé avec un câble HDMI. Une version pour clés TV est prévue."],
     ["Sûr", "Uniquement des prénoms et des personnages en pixels. Pas de photos, pas de publicité, pas de chat, pas de jeu en ligne."],
     ["Créé par", "Viktor, 10 ans, qui en a eu l'idée et le conçoit, et son papa, qui le construit avec lui."],
   ],
@@ -169,7 +169,7 @@ T = {
   "facts": [
     ["Spieler", "Einer oder zwei, an einem Bildschirm, mit Gamecontrollern."],
     ["Für", "Kinder von etwa 8 bis 13 Jahren, ihre Eltern und Trainer."],
-    ["Läuft auf", "Windows. Eine Version für TV-Sticks ist geplant."],
+    ["Läuft auf", "Ein Windows-Laptop oder PC, per HDMI-Kabel an den Fernseher angeschlossen. Eine Version für TV-Sticks ist geplant."],
     ["Sicher", "Nur Vornamen und Pixel-Figuren. Keine Fotos, keine Werbung, kein Chat, kein Online-Spiel."],
     ["Gemacht von", "Viktor, 10 Jahre alt, der die Idee hatte und es gestaltet, und seinem Papa, der es mit ihm baut."],
   ],

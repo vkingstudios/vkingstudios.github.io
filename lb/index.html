@@ -70,7 +70,7 @@
         <a class="btn ghost" href="#about" data-i18n="hero_cta2">Léier de Viktor kennen</a>
       </div>
       <div class="kick" id="kick">
-        <p class="kick-title" id="kick-label" data-i18n="kick_title">Ustouss an</p>
+        <p class="kick-title" id="kick-label" data-i18n="kick_title">Ustouss: Samschdeg, 9. Januar 2027</p>
         <div class="clock" id="clock" role="timer" aria-live="off" hidden>
           <span><b id="cd-d">0</b><small data-i18n="cd_d">Deeg</small></span>
           <span><b id="cd-h">00</b><small data-i18n="cd_h">Stonnen</small></span>
@@ -79,6 +79,20 @@
         </div>
         <p class="kick-where" data-i18n="kick_where">Komm a spill et um Wanter Cup · Jonglënster · Samschdeg, 9. Januar 2027 · 13:30</p>
         <p class="kick-more"><a href="/lb/news/wanter-cup-launch.html" data-i18n="kick_more">Liest méi iwwer de Start</a></p>
+        <form class="notify" id="notify-form" action="https://formspree.io/f/mvkrowyd" method="POST" data-ok="Merci! Dir sidd op der Lëscht." data-bad="Dat huet net geklappt. Probéiert nach eng Kéier, oder schreift eis hei ënnen.">
+          <p class="notify-h">Kritt d'Noriichten zum Start</p>
+          <p class="notify-p">Eng kuerz E-Mail, wann Demigods 2027 prett ass fir d'Buvetten, an heiansdo eng virdrun. Fir Elteren, Trainer a Veräiner.</p>
+          <div class="notify-row">
+            <label class="sr" for="notify-email">Är E-Mail</label>
+            <input type="email" id="notify-email" name="email" autocomplete="email" required maxlength="200" placeholder="Är E-Mail">
+            <button class="btn" type="submit">Haalt mech um Lafenden</button>
+          </div>
+          <label class="notify-ok"><input type="checkbox" name="consent" value="yes" required> Ech sinn erwuessen an ech si averstanen, E-Maile vun Demigods 2027 ze kréien. Ech kann dat ëmmer stoppen, andeems ech äntweren. <a href="/privacy.html#news">Dateschutz</a></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="_subject" value="Launch news sign-up (LB)">
+          <input type="hidden" name="list" value="launch-news">
+          <p class="note" role="status" hidden></p>
+        </form>
       </div>
     </div>
   </div>
@@ -91,13 +105,24 @@
     <p class="eyebrow">Demigods 2027 · a VKing Studios game</p>
     <h2 data-i18n-html="game_h">Spill als <span>du selwer</span></h2>
     <p class="lead" data-i18n="game_lead">Däin Numm. Däi Veräin. Deng richteg Frënn.</p>
+    <div class="shots">
+      <figure class="shot-main">
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/clips/demigods-gods.jpg" width="960" height="540" aria-label="Richteg aus dem Spill: Jonglënster géint d'Olympier um Olymp.">
+          <source src="/assets/clips/demigods-gods.mp4" type="video/mp4">
+        </video>
+        <figcaption>Richteg aus dem Spill: Jonglënster géint d'Olympier um Olymp.</figcaption>
+      </figure>
+      <figure><img src="/assets/clips/wanter-hall.jpg" alt="E Match an der Hal" width="960" height="540" loading="lazy"><figcaption>E Match an der Hal</figcaption></figure>
+      <figure><img src="/assets/clips/demigods-wanter.jpg" alt="D'Wanter-Cup-Eröffnung" width="960" height="540" loading="lazy"><figcaption>D'Wanter-Cup-Eröffnung</figcaption></figure>
+      <figure><img src="/assets/clips/gods-still.jpg" alt="Den Olymp" width="960" height="540" loading="lazy"><figcaption>Den Olymp</figcaption></figure>
+    </div>
     <p class="home-clip"><a class="btn" href="/lb/demigods.html">Kuck et a Bewegung</a></p>
     <div class="picker" id="picker">
       <div class="picked" aria-live="polite">
         <div class="picked-badge" id="picked-badge"></div>
         <p class="picked-as" data-i18n="pick_as">Du spills als</p>
-        <p class="picked-name" id="picked-name"></p>
-        <a class="btn" id="picked-cta" href="#contact"></a>
+        <p class="picked-name" id="picked-name">Jeunesse Junglinster</p>
+        <a class="btn" id="picked-cta" href="#contact">Däi Veräin an d'Spill bréngen</a>
       </div>
       <div class="pick-side">
         <h3 data-i18n="pick_h">Wiel däi Veräin</h3>
@@ -144,7 +169,7 @@
       </div>
       <div class="point">
         <h3 data-i18n="w3_h">Fir d'Veräiner</h3>
-        <p data-i18n="w3">Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette.</p>
+        <p data-i18n="w3">Äre Badge, Är Faarwen an d'Nimm vun Äre Sponsoren, op der Tëlee an der Buvette, vun engem Laptop aus gespillt.</p>
       </div>
     </div>
     <p class="cta"><a class="btn" href="#contact" data-i18n="get_cta">Bréng däi Veräin an d'Spill</a> <a class="btn ghost" href="/lb/clubs.html" data-i18n="get_how">Wéi et geet</a></p>
@@ -186,7 +211,7 @@
       </details>
       <details>
         <summary data-i18n="q5">Wat brauche mir fir ze spillen?</summary>
-        <p data-i18n="q5a">E Schierm, e klenge Computer an zwee Controller. Haut leeft d'Spill op Windows. Eng Versioun fir TV-Sticks ass geplangt.</p>
+        <p data-i18n="q5a">E Windows-Laptop oder e klenge PC, mat engem HDMI-Kabel un d'Tëlee an der Buvette ugeschloss, an zwee Controller. Eng Versioun, déi direkt vun engem TV-Stick leeft, ass geplangt.</p>
       </details>
       <details>
         <summary data-i18n="q6">Ass et sécher fir Kanner?</summary>

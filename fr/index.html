@@ -70,7 +70,7 @@
         <a class="btn ghost" href="#about" data-i18n="hero_cta2">Découvre Viktor</a>
       </div>
       <div class="kick" id="kick">
-        <p class="kick-title" id="kick-label" data-i18n="kick_title">Coup d'envoi dans</p>
+        <p class="kick-title" id="kick-label" data-i18n="kick_title">Coup d'envoi : samedi 9 janvier 2027</p>
         <div class="clock" id="clock" role="timer" aria-live="off" hidden>
           <span><b id="cd-d">0</b><small data-i18n="cd_d">jours</small></span>
           <span><b id="cd-h">00</b><small data-i18n="cd_h">heures</small></span>
@@ -79,6 +79,20 @@
         </div>
         <p class="kick-where" data-i18n="kick_where">Viens y jouer à la Wanter Cup · Junglinster · samedi 9 janvier 2027 · 13h30</p>
         <p class="kick-more"><a href="/fr/news/wanter-cup-launch.html" data-i18n="kick_more">En savoir plus sur le lancement</a></p>
+        <form class="notify" id="notify-form" action="https://formspree.io/f/mvkrowyd" method="POST" data-ok="Merci ! Vous êtes sur la liste." data-bad="Ça n'a pas marché. Réessayez, ou écrivez-nous plus bas.">
+          <p class="notify-h">Recevoir les nouvelles du lancement</p>
+          <p class="notify-p">Un court e-mail quand Demigods 2027 sera prêt pour les club-houses, et parfois un avant. Pour les parents, entraîneurs et clubs.</p>
+          <div class="notify-row">
+            <label class="sr" for="notify-email">Votre e-mail</label>
+            <input type="email" id="notify-email" name="email" autocomplete="email" required maxlength="200" placeholder="Votre e-mail">
+            <button class="btn" type="submit">Tenez-moi au courant</button>
+          </div>
+          <label class="notify-ok"><input type="checkbox" name="consent" value="yes" required> Je suis adulte et j'accepte de recevoir des e-mails sur Demigods 2027. Je peux arrêter à tout moment en répondant. <a href="/privacy.html#news">Confidentialité</a></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="_subject" value="Launch news sign-up (FR)">
+          <input type="hidden" name="list" value="launch-news">
+          <p class="note" role="status" hidden></p>
+        </form>
       </div>
     </div>
   </div>
@@ -91,13 +105,24 @@
     <p class="eyebrow">Demigods 2027 · a VKing Studios game</p>
     <h2 data-i18n-html="game_h">Joue en tant que <span>toi-même</span></h2>
     <p class="lead" data-i18n="game_lead">Ton prénom. Ton club. Tes vrais amis.</p>
+    <div class="shots">
+      <figure class="shot-main">
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/clips/demigods-gods.jpg" width="960" height="540" aria-label="Extrait réel du jeu : Junglinster contre les Olympiens sur le mont Olympe.">
+          <source src="/assets/clips/demigods-gods.mp4" type="video/mp4">
+        </video>
+        <figcaption>Extrait réel du jeu : Junglinster contre les Olympiens sur le mont Olympe.</figcaption>
+      </figure>
+      <figure><img src="/assets/clips/wanter-hall.jpg" alt="Un match dans la salle" width="960" height="540" loading="lazy"><figcaption>Un match dans la salle</figcaption></figure>
+      <figure><img src="/assets/clips/demigods-wanter.jpg" alt="L'ouverture de la Wanter Cup" width="960" height="540" loading="lazy"><figcaption>L'ouverture de la Wanter Cup</figcaption></figure>
+      <figure><img src="/assets/clips/gods-still.jpg" alt="Le mont Olympe" width="960" height="540" loading="lazy"><figcaption>Le mont Olympe</figcaption></figure>
+    </div>
     <p class="home-clip"><a class="btn" href="/fr/demigods.html">Le voir en action</a></p>
     <div class="picker" id="picker">
       <div class="picked" aria-live="polite">
         <div class="picked-badge" id="picked-badge"></div>
         <p class="picked-as" data-i18n="pick_as">Tu joues pour</p>
-        <p class="picked-name" id="picked-name"></p>
-        <a class="btn" id="picked-cta" href="#contact"></a>
+        <p class="picked-name" id="picked-name">Jeunesse Junglinster</p>
+        <a class="btn" id="picked-cta" href="#contact">Fais entrer ton club dans le jeu</a>
       </div>
       <div class="pick-side">
         <h3 data-i18n="pick_h">Choisis ton club</h3>
@@ -144,7 +169,7 @@
       </div>
       <div class="point">
         <h3 data-i18n="w3_h">Pour les clubs</h3>
-        <p data-i18n="w3">Votre écusson, vos couleurs et les noms de vos sponsors, sur la télé du club-house.</p>
+        <p data-i18n="w3">Votre écusson, vos couleurs et les noms de vos sponsors, sur la télé du club-house, depuis un ordinateur portable branché dessus.</p>
       </div>
     </div>
     <p class="cta"><a class="btn" href="#contact" data-i18n="get_cta">Fais entrer ton club dans le jeu</a> <a class="btn ghost" href="/fr/clubs.html" data-i18n="get_how">Comment ça marche</a></p>
@@ -186,7 +211,7 @@
       </details>
       <details>
         <summary data-i18n="q5">De quoi a-t-on besoin pour jouer ?</summary>
-        <p data-i18n="q5a">D'un écran, d'un petit ordinateur et de deux manettes. Aujourd'hui, le jeu fonctionne sous Windows. Une version pour clés TV est prévue.</p>
+        <p data-i18n="q5a">D'un ordinateur portable ou d'un petit PC sous Windows, branché à la télé du club-house avec un câble HDMI, et de deux manettes. Une version qui tourne directement sur une clé TV est prévue.</p>
       </details>
       <details>
         <summary data-i18n="q6">Est-ce sûr pour les enfants ?</summary>
