@@ -42,7 +42,7 @@ T = {
     ["Made by", "Viktor, aged 10, who came up with it and designs it, and his dad, who builds it with him."],
   ],
   "h_wc": "Wanter Cup 2027",
-  "wc_lead": "The game's first public outing, at FC Jeunesse Junglinster's indoor tournament for U11 Poussins teams.",
+  "wc_lead": "The game's first public outing, at FC Jeunesse Junglinster's indoor tournament for U11 Poussins and U13 Minimes teams.",
   "wc_p": "At the tournament the game has its own Wanter Cup edition: the hall in Junglinster, the tournament's teams, and an opening show before every game, presented by the tournament's main sponsor, Sopi Concept. A TV and two controllers will be set up by the hall, and anyone can walk up and play a match.",
   "cap2": "The Wanter Cup opening and a match in the hall, as they look in the game.",
   "wc_facts": [
@@ -86,7 +86,7 @@ T = {
     ["Gemaach vum", "Viktor, 10 Joer al, deen d'Iddi hat an et designt, a sengem Papp, deen et mat him baut."],
   ],
   "h_wc": "Wanter Cup 2027",
-  "wc_lead": "Dat éischt ëffentlecht Spill, um Hallentournoi vum FC Jeunesse Jonglënster fir U11-Poussins-Equippen.",
+  "wc_lead": "Dat éischt ëffentlecht Spill, um Hallentournoi vum FC Jeunesse Jonglënster fir U11-Poussins- an U13-Minimes-Equippen.",
   "wc_p": "Um Tournoi huet d'Spill seng eege Wanter-Cup-Editioun: d'Hal zu Jonglënster, d'Equippe vum Tournoi, an eng Eröffnungsshow virun all Match, presentéiert vum Haaptsponsor vum Tournoi, Sopi Concept. Bei der Hal steet en Tëlee mat zwee Controlleren, a jidderee ka laanscht kommen an e Match spillen.",
   "cap2": "D'Wanter-Cup-Eröffnung an e Match an der Hal, sou wéi se am Spill ausgesinn.",
   "wc_facts": [
@@ -130,7 +130,7 @@ T = {
     ["Créé par", "Viktor, 10 ans, qui en a eu l'idée et le conçoit, et son papa, qui le construit avec lui."],
   ],
   "h_wc": "Wanter Cup 2027",
-  "wc_lead": "La première sortie publique du jeu, au tournoi en salle du FC Jeunesse Junglinster pour les équipes U11 Poussins.",
+  "wc_lead": "La première sortie publique du jeu, au tournoi en salle du FC Jeunesse Junglinster pour les équipes U11 Poussins et U13 Minimes.",
   "wc_p": "Au tournoi, le jeu a sa propre édition Wanter Cup : la salle de Junglinster, les équipes du tournoi, et un show d'ouverture avant chaque match, présenté par le sponsor principal du tournoi, Sopi Concept. Une télé et deux manettes seront installées près de la salle, et tout le monde peut venir jouer un match.",
   "cap2": "L'ouverture de la Wanter Cup et un match dans la salle, tels qu'ils apparaissent dans le jeu.",
   "wc_facts": [
@@ -174,7 +174,7 @@ T = {
     ["Gemacht von", "Viktor, 10 Jahre alt, der die Idee hatte und es gestaltet, und seinem Papa, der es mit ihm baut."],
   ],
   "h_wc": "Wanter Cup 2027",
-  "wc_lead": "Der erste öffentliche Auftritt des Spiels, beim Hallenturnier des FC Jeunesse Junglinster für U11-Poussins-Mannschaften.",
+  "wc_lead": "Der erste öffentliche Auftritt des Spiels, beim Hallenturnier des FC Jeunesse Junglinster für U11-Poussins- und U13-Minimes-Mannschaften.",
   "wc_p": "Beim Turnier hat das Spiel seine eigene Wanter-Cup-Ausgabe: die Halle in Junglinster, die Mannschaften des Turniers und eine Eröffnungsshow vor jedem Spiel, präsentiert vom Hauptsponsor des Turniers, Sopi Concept. Neben der Halle stehen ein Fernseher und zwei Controller, und jeder kann vorbeikommen und ein Spiel spielen.",
   "cap2": "Die Wanter-Cup-Eröffnung und ein Spiel in der Halle, so wie sie im Spiel aussehen.",
   "wc_facts": [
@@ -211,7 +211,11 @@ def ld(lang, t):
         {"@type": "Event", "name": "Wanter Cup 2027", "startDate": "2027-01-09T13:30:00+01:00", "endDate": "2027-01-09",
          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
          "description": t["wc_lead"], "image": SITE + "/assets/clips/wanter-hall.jpg",
-         "organizer": {"@type": "SportsOrganization", "name": "FC Jeunesse Junglinster"},
+         "organizer": {"@type": "SportsOrganization", "name": "FC Jeunesse Junglinster", "url": "https://fcjj.lu/"},
+         "performer": {"@type": "SportsTeam", "name": "FC Jeunesse Junglinster youth teams", "sport": "Football"},
+         "isAccessibleForFree": True,
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+                    "validFrom": "2026-12-06", "url": SITE + "/news/wanter-cup-launch.html"},
          "location": {"@type": "Place", "name": "Centre polyvalent Gaston Stein",
                       "address": {"@type": "PostalAddress", "addressLocality": "Junglinster", "addressCountry": "LU"}}},
     ]}
