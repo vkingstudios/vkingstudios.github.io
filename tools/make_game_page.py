@@ -199,7 +199,7 @@ T = {
 def ld(lang, t):
     video = lambda name, desc, f: {"@type": "VideoObject", "name": name, "description": desc,
         "thumbnailUrl": SITE + "/assets/clips/%s.jpg" % f, "contentUrl": SITE + "/assets/clips/%s.mp4" % f,
-        "uploadDate": "2026-12-09", "duration": "PT15S"}
+        "uploadDate": "2026-12-09T12:00:00+01:00", "duration": "PT15S"}
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "VideoGame", "@id": SITE + "/demigods.html#game", "name": "Demigods 2027", "url": url(lang),
          "genre": "Arcade football", "gamePlatform": "Windows", "inLanguage": ["lb", "en"],
