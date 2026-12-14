@@ -46,7 +46,7 @@ T = {
   "wc_p": "At the tournament the game has its own Wanter Cup edition: the hall in Junglinster, the tournament's teams, and an opening show before every game, presented by the tournament's main sponsor, Sopi Concept. A TV and two controllers will be set up by the hall, and anyone can walk up and play a match.",
   "cap2": "The Wanter Cup opening and a match in the hall, as they look in the game.",
   "wc_facts": [
-    ["When", "Saturday 9 January 2027. The tournament starts at 13:30."],
+    ["When", "Saturday 9 and Sunday 10 January 2027. It starts on Saturday at 13:30."],
     ["Where", "Centre polyvalent Gaston Stein, Junglinster."],
     ["Teams", "FC Jeunesse Junglinster (two teams), FC Kehlen, FC Etzella Ettelbruck, USAG Uckange, SV Eintracht Trier 05, Entente 2B and Racing FC Union Luxembourg."],
   ],
@@ -90,7 +90,7 @@ T = {
   "wc_p": "Um Tournoi huet d'Spill seng eege Wanter-Cup-Editioun: d'Hal zu Jonglënster, d'Equippe vum Tournoi, an eng Eröffnungsshow virun all Match, presentéiert vum Haaptsponsor vum Tournoi, Sopi Concept. Bei der Hal steet en Tëlee mat zwee Controlleren, a jidderee ka laanscht kommen an e Match spillen.",
   "cap2": "D'Wanter-Cup-Eröffnung an e Match an der Hal, sou wéi se am Spill ausgesinn.",
   "wc_facts": [
-    ["Wéini", "Samschdeg, 9. Januar 2027. Den Tournoi fänkt um 13:30 Auer un."],
+    ["Wéini", "Samschdeg, 9., a Sonndeg, 10. Januar 2027. Et fänkt e Samschdeg um 13:30 Auer un."],
     ["Wou", "Centre polyvalent Gaston Stein, Jonglënster."],
     ["Equippen", "FC Jeunesse Jonglënster (zwou Equippen), FC Kehlen, FC Etzella Ettelbréck, USAG Uckange, SV Eintracht Trier 05, Entente 2B a Racing FC Union Lëtzebuerg."],
   ],
@@ -134,7 +134,7 @@ T = {
   "wc_p": "Au tournoi, le jeu a sa propre édition Wanter Cup : la salle de Junglinster, les équipes du tournoi, et un show d'ouverture avant chaque match, présenté par le sponsor principal du tournoi, Sopi Concept. Une télé et deux manettes seront installées près de la salle, et tout le monde peut venir jouer un match.",
   "cap2": "L'ouverture de la Wanter Cup et un match dans la salle, tels qu'ils apparaissent dans le jeu.",
   "wc_facts": [
-    ["Quand", "Samedi 9 janvier 2027. Le tournoi commence à 13h30."],
+    ["Quand", "Samedi 9 et dimanche 10 janvier 2027. Il commence le samedi à 13h30."],
     ["Où", "Centre polyvalent Gaston Stein, Junglinster."],
     ["Équipes", "FC Jeunesse Junglinster (deux équipes), FC Kehlen, FC Etzella Ettelbruck, USAG Uckange, SV Eintracht Trier 05, Entente 2B et Racing FC Union Luxembourg."],
   ],
@@ -178,7 +178,7 @@ T = {
   "wc_p": "Beim Turnier hat das Spiel seine eigene Wanter-Cup-Ausgabe: die Halle in Junglinster, die Mannschaften des Turniers und eine Eröffnungsshow vor jedem Spiel, präsentiert vom Hauptsponsor des Turniers, Sopi Concept. Neben der Halle stehen ein Fernseher und zwei Controller, und jeder kann vorbeikommen und ein Spiel spielen.",
   "cap2": "Die Wanter-Cup-Eröffnung und ein Spiel in der Halle, so wie sie im Spiel aussehen.",
   "wc_facts": [
-    ["Wann", "Samstag, 9. Januar 2027. Das Turnier beginnt um 13:30 Uhr."],
+    ["Wann", "Samstag, 9., und Sonntag, 10. Januar 2027. Es beginnt am Samstag um 13:30 Uhr."],
     ["Wo", "Centre polyvalent Gaston Stein, Junglinster."],
     ["Mannschaften", "FC Jeunesse Junglinster (zwei Mannschaften), FC Kehlen, FC Etzella Ettelbruck, USAG Uckange, SV Eintracht Trier 05, Entente 2B und Racing FC Union Luxemburg."],
   ],
@@ -208,7 +208,7 @@ def ld(lang, t):
          "author": {"@type": "Organization", "@id": SITE + "/#studio", "name": "VKing Studios", "url": SITE + "/"},
          "trailer": video(t["vname1"], t["cap1"], "demigods-gods")},
         video(t["vname2"], t["cap2"], "demigods-wanter"),
-        {"@type": "Event", "name": "Wanter Cup 2027", "startDate": "2027-01-09T13:30:00+01:00", "endDate": "2027-01-09",
+        {"@type": "Event", "name": "Wanter Cup 2027", "startDate": "2027-01-09T13:30:00+01:00", "endDate": "2027-01-10",
          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
          "description": t["wc_lead"], "image": SITE + "/assets/clips/wanter-hall.jpg",
          "organizer": {"@type": "SportsOrganization", "name": "FC Jeunesse Junglinster", "url": "https://fcjj.lu/"},
