@@ -86,6 +86,7 @@
     nav_game: "D'Spill",
     nav_arena: "Monsteren",
     nav_contact: "Kontakt",
+    nav_signin: "Aloggen",
     hero_eyebrow: "De Viktor · Fussballspiller. Gamer. Grënner.",
     hero_h: "Spill als du selwer, <span>an dengem eegene Veräin</span>",
     hero_lead: "Spill Demigods 2027 an denger Buvette, als du selwer an als deng Equipe, a fuerder aner Lëtzebuerger Equippen eraus.",
